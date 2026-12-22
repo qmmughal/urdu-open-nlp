@@ -1,0 +1,10 @@
+Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+
+This dataset ("Urdu Wikipedia 2026 Retrieval & Summarization Dataset") is derived
+from Urdu Wikipedia (https://ur.wikipedia.org/) XML dump
+`urwiki-latest-pages-articles.xml.bz2` and is released under CC BY-SA 4.0.
+
+Full license text: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+Processing pipeline code under `scripts/` and `tests/` is additionally available
+under the MIT License.
