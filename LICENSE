@@ -1,0 +1,5 @@
+Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+
+Model weights derived from qmmughal/urdu-open-literature (CC BY-SA 4.0 / Public Domain).
+Training and inference scripts (`train.py`, `inference.py`, `upload_model.py`) are
+additionally licensed under the MIT License.

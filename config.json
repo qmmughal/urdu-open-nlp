@@ -1,0 +1,17 @@
+{
+  "architecture": "tfidf_char_word_linear_svc",
+  "num_labels": 150,
+  "char_ngram_range": [
+    2,
+    5
+  ],
+  "word_ngram_range": [
+    1,
+    2
+  ],
+  "sublinear_tf": true,
+  "temperature": 12.0,
+  "c_param": 1.5,
+  "dataset": "qmmughal/urdu-open-literature",
+  "dataset_config": "author_attribution"
+}
