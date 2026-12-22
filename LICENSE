@@ -1,0 +1,18 @@
+Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+
+This dataset ("Urdu Open Lexicon & Multi-Task Linguistic Suite") is derived from
+openly licensed Wiktionary data and is released under the Creative Commons
+Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0).
+
+Full license text:
+https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+Attribution & Upstream Sources:
+1. English Wiktionary contributors (https://en.wiktionary.org/), licensed under
+   CC BY-SA 4.0, extracted via Kaikki.org / wiktextract (Tatu Ylonen,
+   https://kaikki.org/dictionary/Urdu/).
+2. Urdu Wiktionary contributors (https://ur.wiktionary.org/), licensed under
+   CC BY-SA 4.0 (Wikimedia XML dump: urwiktionary-latest-pages-articles.xml.bz2).
+
+Processing pipeline code under `scripts/` and `tests/` is additionally available
+under the MIT License.
