@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-22T04:28:02.912919+00:00",
+  "generated_at_utc": "2026-12-22T05:01:13.789533+00:00",
   "diacritization": {
     "dataset": "qmmughal/urdu-open-lexicon",
     "config": "diacritization",
@@ -43,14 +43,14 @@
     "dataset": "qmmughal/urdu-open-literature",
     "config": "author_attribution",
     "split": "test",
-    "num_classes": 150,
-    "num_samples": 950,
+    "num_classes": 151,
+    "num_samples": 958,
     "baseline": "qmmughal/urdu-author-attribution (TF-IDF + LinearSVC)",
     "top1_accuracy": 0.8768,
-    "top3_accuracy": 0.9347,
-    "top5_accuracy": 0.9484,
-    "macro_f1": 0.834,
-    "weighted_f1": 0.8751
+    "top3_accuracy": 0.9353,
+    "top5_accuracy": 0.9489,
+    "macro_f1": 0.8269,
+    "weighted_f1": 0.8742
   },
   "urdu_etymology": {
     "dataset": "qmmughal/urdu-open-lexicon",
@@ -63,5 +63,5 @@
     "macro_f1": 0.6886,
     "weighted_f1": 0.7172
   },
-  "elapsed_seconds": 37.81
+  "elapsed_seconds": 34.84
 }
