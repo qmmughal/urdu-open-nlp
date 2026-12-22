@@ -1,22 +1,22 @@
 {
-  "generated_at_utc": "2026-12-22T03:19:28.378564+00:00",
-  "total_rows": 37874,
+  "generated_at_utc": "2026-12-22T04:55:24.654257+00:00",
+  "total_rows": 38179,
   "configs": {
     "all": {
-      "total_rows": 12929,
+      "total_rows": 13030,
       "splits": {
         "train": {
-          "rows": 12929,
-          "bytes": 15926461
+          "rows": 13030,
+          "bytes": 16034718
         }
       }
     },
     "poetry": {
-      "total_rows": 10635,
+      "total_rows": 10736,
       "splits": {
         "train": {
-          "rows": 10635,
-          "bytes": 5769495
+          "rows": 10736,
+          "bytes": 5878645
         }
       }
     },
@@ -48,26 +48,26 @@
       }
     },
     "author_attribution": {
-      "total_rows": 9443,
+      "total_rows": 9546,
       "splits": {
         "train": {
-          "rows": 7508,
-          "bytes": 5624054
+          "rows": 7596,
+          "bytes": 5714563
         },
         "validation": {
-          "rows": 985,
-          "bytes": 770894
+          "rows": 992,
+          "bytes": 778857
         },
         "test": {
-          "rows": 950,
-          "bytes": 622270
+          "rows": 958,
+          "bytes": 628835
         }
       }
     }
   },
   "analytics": {
-    "total_words_in_all_corpus": 6484963,
-    "unique_authors_in_all": 1037,
+    "total_words_in_all_corpus": 6524297,
+    "unique_authors_in_all": 1038,
     "top_20_authors": [
       [
         "محمد اقبال",
@@ -130,6 +130,10 @@
         104
       ],
       [
+        "احمد رضا خان بریلوی",
+        103
+      ],
+      [
         "فانی بدایونی",
         100
       ],
@@ -144,13 +148,9 @@
       [
         "مصطفٰی خان شیفتہ",
         97
-      ],
-      [
-        "اختر شیرانی",
-        93
       ]
     ],
-    "author_attribution_num_classes": 150,
+    "author_attribution_num_classes": 151,
     "author_attribution_top_classes": [
       [
         "محمد اقبال",

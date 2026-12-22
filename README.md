@@ -57,24 +57,28 @@ configs:
 
 # Urdu Open Literature & Humanities Corpus
 
-A clean, deduplicated, Unicode-normalized, metadata-rich corpus of **6.48 million words** of classical and openly licensed **Urdu (اردو)** literature, poetry, prose, quotes, proverbs, and books across **6 Apache Parquet configurations**.
+A clean, deduplicated, Unicode-normalized, metadata-rich corpus of **6.52 million words** of classical and openly licensed **Urdu (اردو)** literature, poetry, prose, quotes, proverbs, and books across **6 Apache Parquet configurations**.
 
-Built reproducibly from **Urdu Wikisource**, **Urdu Wikiquote**, and **Urdu Wikibooks** (all three previously absent from Hugging Face Hub), this dataset directly addresses the severe shortage of open Urdu humanities and classical literary corpora — an area where recent multilingual benchmarks (e.g., UrduMMLU) show LLMs trailing STEM accuracy by 25–40 points.
+Built reproducibly from **Urdu Wikisource**, **Urdu Wikiquote**, **Urdu Wikibooks**, and the public-domain ***Hadaiq-e-Bakhshish*** poetry diwan of Imam Ahmed Raza Khan Barelvi (1856–1921), this dataset directly addresses the severe shortage of open Urdu humanities and classical literary corpora — an area where recent multilingual benchmarks (e.g., UrduMMLU) show LLMs trailing STEM accuracy by 25–40 points.
 
-> **Companion Dataset:** See [`qmmughal/urdu-open-lexicon`](https://huggingface.co/datasets/qmmughal/urdu-open-lexicon) for 190,548 structured Urdu lexical, diacritization (Aerab), G2P (IPA), transliteration, inflection, etymology, and dictionary entries.
+> **Companion Releases by `qmmughal`:**
+> - 📚 [`qmmughal/urdu-open-lexicon`](https://huggingface.co/datasets/qmmughal/urdu-open-lexicon) — 190,548 structured Urdu lexical, diacritization (Aerab), G2P (IPA), transliteration, inflection, etymology & dictionary rows
+> - 🕌 [`qmmughal/ahmed-raza-khan-urdu-corpus`](https://huggingface.co/datasets/qmmughal/ahmed-raza-khan-urdu-corpus) — *Hadaiq-e-Bakhshish* poetry + complete 6,236-verse trilingual *Kanz-ul-Iman*
+> - 🎭 [`qmmughal/urdu-author-attribution`](https://huggingface.co/qmmughal/urdu-author-attribution) — 151-class Classical Urdu Author Attribution model
+> - 🌙 [`qmmughal/urdu-open-suite`](https://huggingface.co/spaces/qmmughal/urdu-open-suite) — Live interactive web explorer & in-browser AI demo
 
-## Dataset Overview (6 Configurations)
+## Dataset Overview (6 Configurations — v1.1)
 
 | Config | Description | Rows | Splits |
 | :--- | :--- | ---: | :--- |
-| **`all`** *(default)* | Unified deduplicated Urdu literary corpus (**6,484,963 words** across **1,037 unique authors** from Wikisource, Wikiquote & Wikibooks) | 12,929 | `train` |
-| **`poetry`** | Classical Urdu poetry (ghazals, nazms, rubaiyat, qasidas, masnavis) preserving stanza & line breaks | 10,635 | `train` |
+| **`all`** *(default)* | Unified deduplicated Urdu literary corpus (**6,524,297 words** across **1,038 unique authors**) | 13,030 | `train` |
+| **`poetry`** | Classical Urdu poetry (ghazals, naats, salams, nazms, rubaiyat, qasidas, masnavis) preserving stanza & line breaks | 10,736 | `train` |
 | **`prose`** | Classical Urdu short stories, novels, historical essays & literary criticism (*Aab-e-Hayat*, *Fasana-e-Ajaib*, Manto, etc.) | 1,355 | `train` |
 | **`quotes`** | Individual Urdu quotes, aphorisms & proverbs (`220` proverbs across `706` attributed figures/topics) | 3,186 | `train` |
 | **`books`** | Literary and educational chapters from Urdu Wikibooks (including *Diwan-e-Nasir Kazmi* & science chapters) | 326 | `train` |
-| **`author_attribution`** | Ready-to-use **150-class** Classical Urdu Literary Author Attribution benchmark (authors with ≥20 works, deterministic zero-overlap splits) | 9,443 | `train` (7,508) / `validation` (985) / `test` (950) |
+| **`author_attribution`** | Ready-to-use **151-class** Classical Urdu Literary Author Attribution benchmark (authors with ≥20 works, deterministic zero-overlap splits) | 9,546 | `train` (7,596) / `validation` (992) / `test` (958) |
 
-## Featured Classical Authors (Top 15 in Corpus)
+## Featured Classical Authors (Top 16 in Corpus)
 
 | Author (Urdu) | Author (English) | Clean Works |
 | :--- | :--- | ---: |
@@ -93,6 +97,7 @@ Built reproducibly from **Urdu Wikisource**, **Urdu Wikiquote**, and **Urdu Wiki
 | شیخ ظہور الدین حاتم | Shaikh Zahoor-ud-Din Hatim | 109 |
 | مجاز لکھنوی | Majaz Lakhnawi | 107 |
 | حیدر علی آتش | Haidar Ali Aatish | 104 |
+| **احمد رضا خان بریلوی** | **Imam Ahmed Raza Khan Barelvi** | **103** |
 
 ## Quick Start
 

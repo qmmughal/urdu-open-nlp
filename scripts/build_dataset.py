@@ -77,6 +77,12 @@ AUTHOR_ALIASES: dict[str, str] = {
     "ڈاکٹر محمد اقبال": "محمد اقبال",
     "سعادت حسن منٹو": "سعادت حسن منٹو",
     "میر تقی میر": "میر تقی میر",
+    "احمد رضا خان": "احمد رضا خان بریلوی",
+    "امام احمد رضا خان": "احمد رضا خان بریلوی",
+    "امام احمد رضا خان بریلوی": "احمد رضا خان بریلوی",
+    "احمد رضا خاں بریلوی": "احمد رضا خان بریلوی",
+    "اعلیٰ حضرت": "احمد رضا خان بریلوی",
+    "اعلی حضرت": "احمد رضا خان بریلوی",
 }
 
 
@@ -521,9 +527,41 @@ def build_all() -> dict:
     print("Parsing Urdu Wikibooks ...")
     wb_books = parse_wikibooks(wb_path)
 
-    # Combine poetry from Wikisource + poetic Wikibooks (e.g., Diwan-e-Nasir Kazmi)
-    all_poetry = ws_poetry + [b for b in wb_books if b["genre"] == "poetry"]
-    all_docs = ws_poetry + ws_prose + wq_docs + wb_books
+    # Optional public-domain supplement: Hadaiq-e-Bakhshish (Imam Ahmed Raza Khan Barelvi, d. 1921)
+    hadaiq_parquet = Path("/home/antigravity/ahmed-raza-khan-urdu-corpus/data/processed/poetry/train-00000-of-00001.parquet")
+    extra_poetry: list[dict] = []
+    if hadaiq_parquet.exists():
+        existing_fps = {
+            text_sha256(re.sub(r"[\u064B-\u065F\u0670\u06D6-\u06ED\s]+", "", d["text"])[:90])
+            for d in ws_poetry
+        }
+        for r in pq.read_table(hadaiq_parquet).to_pylist():
+            fp = text_sha256(re.sub(r"[\u064B-\u065F\u0670\u06D6-\u06ED\s]+", "", r["text"])[:90])
+            if fp in existing_fps:
+                continue
+            existing_fps.add(fp)
+            extra_poetry.append(
+                {
+                    "title": r["title"],
+                    "work_title": r["work_title"],
+                    "section": r["subgenre"],
+                    "author": r["author"],
+                    "genre": "poetry",
+                    "text": r["text"],
+                    "word_count": int(r["word_count"]),
+                    "char_count": len(r["text"]),
+                    "line_count": int(r["line_count"]),
+                    "license_tag": r["license_tag"],
+                    "categories": ["حدائق بخشش", "نعت", "احمد رضا خان بریلوی"],
+                    "source_project": r["source"],
+                    "url": r["url"],
+                }
+            )
+        print(f"Merged {len(extra_poetry)} deduplicated Hadaiq-e-Bakhshish poems for احمد رضا خان بریلوی")
+
+    # Combine poetry from Wikisource + Hadaiq-e-Bakhshish + poetic Wikibooks (e.g., Diwan-e-Nasir Kazmi)
+    all_poetry = ws_poetry + extra_poetry + [b for b in wb_books if b["genre"] == "poetry"]
+    all_docs = ws_poetry + extra_poetry + ws_prose + wq_docs + wb_books
 
     # Build author attribution benchmark (stratified per author via deterministic hash)
     author_rows_raw = build_author_attribution(all_docs, min_docs_per_author=20)
