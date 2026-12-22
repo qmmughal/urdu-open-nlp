@@ -2,27 +2,27 @@
   "model_name": "TF-IDF (char_wb 2-5 + word 1-2) + Balanced LinearSVC (Temperature-Calibrated)",
   "dataset": "qmmughal/urdu-open-literature",
   "config": "author_attribution",
-  "num_classes": 150,
+  "num_classes": 151,
   "num_features": 120000,
-  "train_samples": 7508,
-  "validation_samples": 985,
-  "test_samples": 950,
+  "train_samples": 7596,
+  "validation_samples": 992,
+  "test_samples": 958,
   "calibrated_temperature": 12.0,
   "validation_metrics": {
-    "top1_accuracy": 0.8954314720812183,
-    "top3_accuracy": 0.9401015228426396,
-    "top5_accuracy": 0.9512690355329949,
-    "macro_f1": 0.8340538687721512,
-    "weighted_f1": 0.8904689375650748
+    "top1_accuracy": 0.8961693548387096,
+    "top3_accuracy": 0.9395161290322581,
+    "top5_accuracy": 0.9526209677419355,
+    "macro_f1": 0.8348225882675936,
+    "weighted_f1": 0.8907656259114879
   },
   "test_metrics": {
-    "top1_accuracy": 0.8768421052631579,
-    "top3_accuracy": 0.9347368421052632,
-    "top5_accuracy": 0.9484210526315789,
-    "macro_f1": 0.8339607974698822,
-    "weighted_f1": 0.8750971809173504
+    "top1_accuracy": 0.8768267223382046,
+    "top3_accuracy": 0.9352818371607515,
+    "top5_accuracy": 0.9488517745302714,
+    "macro_f1": 0.8268624727383374,
+    "weighted_f1": 0.874228068493789
   },
-  "weights_size_bytes": 22900692,
-  "training_seconds": 113.43,
-  "trained_at_utc": "2026-12-22T04:09:01.093678+00:00"
+  "weights_size_bytes": 23167701,
+  "training_seconds": 104.94,
+  "trained_at_utc": "2026-12-22T04:58:01.419092+00:00"
 }

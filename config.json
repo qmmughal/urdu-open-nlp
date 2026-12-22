@@ -1,6 +1,6 @@
 {
   "architecture": "tfidf_char_word_linear_svc",
-  "num_labels": 150,
+  "num_labels": 151,
   "char_ngram_range": [
     2,
     5
