@@ -85,6 +85,15 @@ A clean, strictly-typed, Unicode-normalized, openly licensed (**CC BY-SA 4.0**) 
 
 Built reproducibly from **English Wiktionary** (via [Kaikki.org / wiktextract](https://kaikki.org/dictionary/Urdu/)) and **Urdu Wiktionary** (`urwiktionary`), this dataset addresses several major open-data gaps in Urdu NLP — including **Aerab (diacritic) restoration**, **Grapheme-to-Phoneme (IPA)** for TTS/ASR, **multi-script Urdu ↔ Roman Urdu ↔ Devanagari transliteration**, **morphological inflection paradigms**, **loanword etymology**, and **bilingual/native Urdu dictionaries**.
 
+> **Urdu Open NLP Suite by `qmmughal`:**
+> - 📜 [`qmmughal/urdu-open-literature`](https://huggingface.co/datasets/qmmughal/urdu-open-literature) — 6.48M words of classical Urdu poetry, prose, quotes & 150-author benchmark
+> - 🌐 [`qmmughal/urdu-wikipedia-2026-rag-sum`](https://huggingface.co/datasets/qmmughal/urdu-wikipedia-2026-rag-sum) — 55.36M words of Dec 2026 Urdu Wikipedia RAG & summarization pairs
+> - 🎭 [`qmmughal/urdu-author-attribution`](https://huggingface.co/qmmughal/urdu-author-attribution) — 150-class Classical Urdu Author Attribution model (87.68% Top-1 / 94.84% Top-5)
+> - 🧬 [`qmmughal/urdu-etymology-classifier`](https://huggingface.co/qmmughal/urdu-etymology-classifier) — 4-stratum Urdu Etymology & Loanword Origin Classifier (71.83% acc)
+> - 🔤 [`qmmughal/urdu-bpe-tokenizer`](https://huggingface.co/qmmughal/urdu-bpe-tokenizer) — 48K Urdu Byte-Level BPE Tokenizer (1.221 tok/word)
+> - 🌙 [`qmmughal/urdu-open-suite`](https://huggingface.co/spaces/qmmughal/urdu-open-suite) — Live interactive web explorer & in-browser AI demo
+> - 📊 [`urdu-nlp-eval`](https://github.com/qmmughal/urdu-nlp-eval) — Reproducible 6-task evaluation harness & baseline leaderboard
+
 ## Dataset Overview (8 Configurations)
 
 | Config | Description | Rows | Splits |
