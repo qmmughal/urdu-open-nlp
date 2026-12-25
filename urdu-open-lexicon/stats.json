@@ -1,0 +1,205 @@
+{
+  "generated_at_utc": "2026-12-22T03:07:27.703028+00:00",
+  "total_rows": 190548,
+  "configs": {
+    "lexicon": {
+      "total_rows": 10490,
+      "splits": {
+        "train": {
+          "rows": 10490,
+          "bytes": 1233935
+        }
+      }
+    },
+    "diacritization": {
+      "total_rows": 31026,
+      "splits": {
+        "train": {
+          "rows": 24857,
+          "bytes": 539757
+        },
+        "validation": {
+          "rows": 3155,
+          "bytes": 85148
+        },
+        "test": {
+          "rows": 3014,
+          "bytes": 82399
+        }
+      }
+    },
+    "transliteration": {
+      "total_rows": 41364,
+      "splits": {
+        "train": {
+          "rows": 33182,
+          "bytes": 661493
+        },
+        "validation": {
+          "rows": 4136,
+          "bytes": 97167
+        },
+        "test": {
+          "rows": 4046,
+          "bytes": 95071
+        }
+      }
+    },
+    "g2p": {
+      "total_rows": 8602,
+      "splits": {
+        "train": {
+          "rows": 6842,
+          "bytes": 196866
+        },
+        "validation": {
+          "rows": 901,
+          "bytes": 29083
+        },
+        "test": {
+          "rows": 859,
+          "bytes": 27551
+        }
+      }
+    },
+    "inflections": {
+      "total_rows": 60725,
+      "splits": {
+        "train": {
+          "rows": 48100,
+          "bytes": 577197
+        },
+        "validation": {
+          "rows": 5659,
+          "bytes": 69614
+        },
+        "test": {
+          "rows": 6966,
+          "bytes": 83564
+        }
+      }
+    },
+    "etymology": {
+      "total_rows": 7443,
+      "splits": {
+        "train": {
+          "rows": 7443,
+          "bytes": 529080
+        }
+      }
+    },
+    "en_ur_dictionary": {
+      "total_rows": 24990,
+      "splits": {
+        "train": {
+          "rows": 24990,
+          "bytes": 585793
+        }
+      }
+    },
+    "ur_ur_dictionary": {
+      "total_rows": 5908,
+      "splits": {
+        "train": {
+          "rows": 5908,
+          "bytes": 497788
+        }
+      }
+    }
+  },
+  "analytics": {
+    "lexicon_pos_top10": [
+      [
+        "noun",
+        6622
+      ],
+      [
+        "adj",
+        1503
+      ],
+      [
+        "name",
+        1046
+      ],
+      [
+        "verb",
+        549
+      ],
+      [
+        "adv",
+        280
+      ],
+      [
+        "num",
+        135
+      ],
+      [
+        "pron",
+        74
+      ],
+      [
+        "intj",
+        59
+      ],
+      [
+        "character",
+        46
+      ],
+      [
+        "det",
+        27
+      ]
+    ],
+    "etymology_primary_families": [
+      [
+        "Persian",
+        2796
+      ],
+      [
+        "Indo-Aryan",
+        2226
+      ],
+      [
+        "Unknown",
+        1266
+      ],
+      [
+        "Arabic",
+        688
+      ],
+      [
+        "European",
+        370
+      ],
+      [
+        "Iranian",
+        35
+      ],
+      [
+        "Other",
+        23
+      ],
+      [
+        "Turkic",
+        15
+      ],
+      [
+        "Semitic",
+        12
+      ],
+      [
+        "Dravidian",
+        7
+      ],
+      [
+        "Sino-Tibetan",
+        5
+      ]
+    ],
+    "diacritization_ambiguous_rows": 5418,
+    "diacritization_unique_undiacritized": 28226,
+    "transliteration_with_devanagari": 9012,
+    "g2p_unique_words": 7357,
+    "inflections_unique_lemmas": 2649
+  }
+}
