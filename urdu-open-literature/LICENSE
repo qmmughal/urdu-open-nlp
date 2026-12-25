@@ -1,0 +1,20 @@
+Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+
+This dataset ("Urdu Open Literature & Humanities Corpus") is compiled from
+public-domain literary works and CC BY-SA 4.0 Wikimedia text contributions, and
+is distributed under CC BY-SA 4.0 (individual works marked with Public Domain
+templates in `license_tag` remain in the public domain).
+
+Full license text:
+https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+Attribution & Upstream Sources:
+1. Urdu Wikisource contributors (https://ur.wikisource.org/) — Public Domain
+   texts & CC BY-SA 4.0 annotations (`urwikisource-latest-pages-articles.xml.bz2`).
+2. Urdu Wikiquote contributors (https://ur.wikiquote.org/) — CC BY-SA 4.0
+   (`urwikiquote-latest-pages-articles.xml.bz2`).
+3. Urdu Wikibooks contributors (https://ur.wikibooks.org/) — CC BY-SA 4.0
+   (`urwikibooks-latest-pages-articles.xml.bz2`).
+
+Processing pipeline code under `scripts/` and `tests/` is additionally available
+under the MIT License.
