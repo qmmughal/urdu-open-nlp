@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Urdu Open NLP Suite — qmmughal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #283548;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #34d399;
+      --accent-2: #818cf8;
+      --amber: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 52%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    .container { max-width: 1140px; margin: 0 auto; padding: 28px 20px 64px; }
+    header {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px 28px;
+      margin-bottom: 22px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+    .header-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    h1 { font-size: 1.85rem; font-weight: 700; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+    .subtitle { color: var(--muted); margin-top: 8px; max-width: 820px; font-size: 0.95rem; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 500;
+      background: rgba(52, 211, 153, 0.1); border: 1px solid rgba(52, 211, 153, 0.3);
+      color: var(--accent); text-decoration: none; transition: 0.15s;
+    }
+    .badge.indigo { background: rgba(129, 140, 248, 0.12); border-color: rgba(129, 140, 248, 0.35); color: #a5b4fc; }
+    .badge:hover { transform: translateY(-1px); filter: brightness(1.15); }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px; margin-bottom: 22px;
+    }
+    .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+    .stat-val { font-size: 1.45rem; font-weight: 700; color: var(--accent); }
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .tabs {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px;
+      border-bottom: 1px solid var(--border); padding-bottom: 12px;
+    }
+    .tab-btn {
+      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+      padding: 10px 15px; border-radius: 10px; font-size: 0.88rem; font-weight: 600;
+      cursor: pointer; transition: 0.15s;
+    }
+    .tab-btn:hover { color: var(--text); border-color: var(--accent-2); }
+    .tab-btn.active { background: linear-gradient(135deg, #4f46e5, #059669); color: #fff; border-color: transparent; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .controls {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;
+      background: var(--surface); padding: 16px; border-radius: 14px; border: 1px solid var(--border);
+    }
+    input[type="text"], textarea, select {
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 14px; font-size: 0.96rem; outline: none; font-family: inherit;
+    }
+    input[type="text"] { flex: 1 1 260px; }
+    textarea {
+      width: 100%; min-height: 110px; resize: vertical;
+      font-family: 'Noto Sans Arabic', serif; font-size: 1.18rem; line-height: 2.0; direction: rtl; text-align: right;
+    }
+    input[type="text"]:focus, textarea:focus, select:focus { border-color: var(--accent); }
+    button.primary {
+      background: linear-gradient(135deg, #10b981, #059669); color: #052e16;
+      border: none; border-radius: 10px; padding: 10px 20px; font-weight: 700;
+      font-size: 0.92rem; cursor: pointer; transition: 0.15s;
+    }
+    button.primary:hover { filter: brightness(1.1); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .chip {
+      background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+      border-radius: 999px; padding: 5px 12px; font-size: 0.82rem; cursor: pointer;
+    }
+    .chip:hover { color: var(--text); border-color: var(--accent); }
+    .results { display: grid; gap: 14px; }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
+    .card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+    .urdu-title {
+      font-family: 'Noto Sans Arabic', serif; font-size: 1.4rem; font-weight: 700;
+      color: var(--accent); direction: rtl; text-align: right;
+    }
+    .urdu-body {
+      font-family: 'Noto Sans Arabic', serif; font-size: 1.1rem; line-height: 2.0;
+      direction: rtl; text-align: right; color: #e2e8f0;
+    }
+    .urdu-poem {
+      font-family: 'Noto Nastaliq Urdu', 'Noto Sans Arabic', serif;
+      font-size: 1.15rem; line-height: 2.6; direction: rtl; text-align: right;
+      background: rgba(129, 140, 248, 0.07); border-right: 3px solid var(--accent-2);
+      padding: 12px 18px; border-radius: 10px; white-space: pre-wrap; margin-top: 8px;
+    }
+    .meta { font-size: 0.84rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0; }
+    .tag { background: var(--surface-2); color: #cbd5e1; padding: 2px 9px; border-radius: 6px; font-size: 0.78rem; }
+    .tag.warn { background: rgba(251, 191, 36, 0.15); color: var(--amber); }
+    .tag.live { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .status { color: var(--muted); font-size: 0.88rem; padding: 6px 2px 10px; }
+    .bar-row { display: grid; grid-template-columns: 180px 1fr 64px; gap: 10px; align-items: center; margin: 10px 0; font-size: 0.92rem; }
+    .bar-label-ur { font-family: 'Noto Sans Arabic', serif; font-size: 1.02rem; text-align: right; direction: rtl; }
+    .bar-track { background: var(--surface-2); height: 13px; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, #6366f1, #34d399); border-radius: 999px; transition: width 0.3s ease; }
+    a.link { color: #93c5fd; text-decoration: none; }
+    a.link:hover { text-decoration: underline; }
+    footer { margin-top: 40px; text-align: center; color: var(--muted); font-size: 0.84rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-top">
+        <h1>🌙 Urdu Open NLP Suite</h1>
+        <span class="tag live">⚡ 100% Client-Side Live ML + HF Datasets API</span>
+      </div>
+      <p class="subtitle">
+        Explore <strong>647,461 rows</strong> and <strong>61.8M+ words</strong> of open-source Urdu datasets — and run <strong>live in-browser Classical Urdu Author Attribution &amp; Etymology Classification</strong> directly in your browser (zero server latency).
+      </p>
+      <div class="badges">
+        <a class="badge" target="_blank" href="https://huggingface.co/datasets/qmmughal/urdu-open-lexicon">📚 urdu-open-lexicon</a>
+        <a class="badge" target="_blank" href="https://huggingface.co/datasets/qmmughal/urdu-open-literature">📜 urdu-open-literature</a>
+        <a class="badge" target="_blank" href="https://huggingface.co/datasets/qmmughal/ahmed-raza-khan-urdu-corpus">🕌 ahmed-raza-khan-urdu-corpus</a>
+        <a class="badge" target="_blank" href="https://huggingface.co/datasets/qmmughal/urdu-wikipedia-2026-rag-sum">🌐 urdu-wikipedia-2026-rag-sum</a>
+        <a class="badge indigo" target="_blank" href="https://huggingface.co/qmmughal/urdu-author-attribution">🎭 urdu-author-attribution (151)</a>
+        <a class="badge indigo" target="_blank" href="https://huggingface.co/qmmughal/urdu-etymology-classifier">🧬 urdu-etymology-classifier</a>
+        <a class="badge indigo" target="_blank" href="https://huggingface.co/qmmughal/urdu-bpe-tokenizer">🔤 urdu-bpe-tokenizer (1.22 tok/w)</a>
+      </div>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-card"><div class="stat-val">190,548</div><div class="stat-label">Lexicon, Aerab, G2P &amp; Dict rows</div></div>
+      <div class="stat-card"><div class="stat-val">6.52M</div><div class="stat-label">Classical Literature words (1,038 authors)</div></div>
+      <div class="stat-card"><div class="stat-val">6,236</div><div class="stat-label">Kanz-ul-Iman parallel verses + 103 Naats</div></div>
+      <div class="stat-card"><div class="stat-val">55.36M</div><div class="stat-label">Urdu Wikipedia 2026 words (198K RAG)</div></div>
+      <div class="stat-card"><div class="stat-val">1.22 tok/w</div><div class="stat-label">48K Urdu BPE (2.56× fewer than Qwen2.5)</div></div>
+    </section>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="live-ml">⚡ Live In-Browser AI (Author ID &amp; Etymology)</button>
+      <button class="tab-btn" data-tab="lexicon">📖 Urdu Open Lexicon</button>
+      <button class="tab-btn" data-tab="diacritics">✨ Aerab &amp; IPA (G2P)</button>
+      <button class="tab-btn" data-tab="literature">📜 Classical Literature &amp; Quotes</button>
+      <button class="tab-btn" data-tab="ahmed-raza">🕌 Ahmed Raza Corpus (Kanz-ul-Iman &amp; Naat)</button>
+      <button class="tab-btn" data-tab="wiki">🌐 Urdu Wikipedia 2026 RAG &amp; Sum</button>
+    </div>
+
+    <!-- TAB 1: LIVE IN-BROWSER ML -->
+    <section id="tab-live-ml" class="panel active">
+      <div class="two-col">
+        <!-- Live Classical Urdu Author Attribution -->
+        <div class="card">
+          <div class="card-head">
+            <h2>🎭 Classical Urdu Author Attribution</h2>
+            <span class="tag live">Live JS · int8 (740 KB)</span>
+          </div>
+          <p class="status">Paste any classical Urdu couplet, naat, ghazal, or prose passage to run live in-browser inference across the <strong>Top-40 classical Urdu poets &amp; writers</strong> (full 151-author model at <a class="link" target="_blank" href="https://huggingface.co/qmmughal/urdu-author-attribution">qmmughal/urdu-author-attribution</a>).</p>
+          <textarea id="aa-input">خودی کو کر بلند اتنا کہ ہر تقدیر سے پہلے
+خدا بندے سے خود پوچھے بتا تیری رضا کیا ہے</textarea>
+          <div class="chips" style="margin-top:10px;">
+            <span class="chip" onclick="setAuthorSample('خودی کو کر بلند اتنا کہ ہر تقدیر سے پہلے\nخدا بندے سے خود پوچھے بتا تیری رضا کیا ہے')">Allama Iqbal</span>
+            <span class="chip" onclick="setAuthorSample('سب سے اولیٰ و اعلیٰ ہمارا نبی\nسب سے بالا و والا ہمارا نبی\nاپنے مولیٰ کا پیارا ہمارا نبی\nدونوں عالم کا دولھا ہمارا نبی\nکون دیتا ہے دینے کو منہ چاہیے\nدینے والا ہے سچا ہمارا نبی\nغم زدوں کو رضا مژدہ دیجیے کہ ہے\nبے کسوں کا سہارا ہمارا نبی')">Imam Ahmed Raza Khan</span>
+            <span class="chip" onclick="setAuthorSample('ہزاروں خواہشیں ایسی کہ ہر خواہش پہ دم نکلے\nبہت نکلے مرے ارمان لیکن پھر بھی کم نکلے\nنکلنا خلد سے آدم کا سنتے آئے ہیں لیکن\nبہت بے آبرو ہو کر ترے کوچے سے ہم نکلے')">Mirza Ghalib</span>
+            <span class="chip" onclick="setAuthorSample('پتا پتا بوٹا بوٹا حال ہمارا جانے ہے\nجانے نہ جانے گل ہی نہ جانے باغ تو سارا جانے ہے\nلگنے نہ دے گر اس کو تو اپنی پلکوں سے میر\nکہنے لگے ہیں لوگ کہ آنکھوں میں تارا جانے ہے')">Mir Taqi Mir</span>
+            <span class="chip" onclick="setAuthorSample('سب ٹھاٹھ پڑا رہ جاوے گا جب لاد چلے گا بنجارا\nٹک حرص و ہوا کو چھوڑ میاں مت دیس بدیس پھرے مارا')">Nazeer Akbarabadi</span>
+          </div>
+          <button class="primary" onclick="runAuthorInference()">Predict Classical Author</button>
+          <div id="aa-status" class="status"></div>
+          <div id="aa-bars"></div>
+        </div>
+
+        <!-- Live Urdu Etymology & Loanword Origin Classifier -->
+        <div class="card">
+          <div class="card-head">
+            <h2>🧬 Urdu Etymology &amp; Origin Classifier</h2>
+            <span class="tag live">Live JS · int8 (160 KB)</span>
+          </div>
+          <p class="status">Enter any Urdu word to classify its etymological stratum (<strong>Arabic</strong>, <strong>Persian</strong>, <strong>Indo-Aryan</strong>, or <strong>European</strong>) via subword character morphology (<a class="link" target="_blank" href="https://huggingface.co/qmmughal/urdu-etymology-classifier">qmmughal/urdu-etymology-classifier</a>).</p>
+          <div style="display:flex; gap:10px; margin-bottom:10px;">
+            <input id="etym-input" type="text" dir="rtl" style="font-family:'Noto Sans Arabic',serif;font-size:1.25rem;" value="انقلاب" placeholder="کوئی اردو لفظ لکھیں..." />
+            <button class="primary" onclick="runEtymologyInference()">Classify Origin</button>
+          </div>
+          <div class="chips">
+            <span class="chip" onclick="setEtymSample('انقلاب')">انقلاب (Arabic)</span>
+            <span class="chip" onclick="setEtymSample('محبت')">محبت (Arabic)</span>
+            <span class="chip" onclick="setEtymSample('خوشبو')">خوشبو (Persian)</span>
+            <span class="chip" onclick="setEtymSample('گھر')">گھر (Indo-Aryan)</span>
+            <span class="chip" onclick="setEtymSample('پانی')">پانی (Indo-Aryan)</span>
+            <span class="chip" onclick="setEtymSample('کمپیوٹر')">کمپیوٹر (European)</span>
+            <span class="chip" onclick="setEtymSample('سکول')">سکول (European)</span>
+          </div>
+          <div id="etym-status" class="status"></div>
+          <div id="etym-bars"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LEXICON -->
+    <section id="tab-lexicon" class="panel">
+      <div class="controls">
+        <input id="lex-q" type="text" placeholder="Search Urdu word, Roman Urdu, or English (e.g. کتاب, ishq, freedom)..." value="کتاب" />
+        <select id="lex-cfg">
+          <option value="lexicon">lexicon (Full Structured Entries)</option>
+          <option value="en_ur_dictionary">en_ur_dictionary (English → Urdu)</option>
+          <option value="ur_ur_dictionary">ur_ur_dictionary (Native Urdu → Urdu)</option>
+          <option value="etymology">etymology (Loanword Origins)</option>
+          <option value="transliteration">transliteration (Urdu ↔ Roman ↔ Devanagari)</option>
+          <option value="inflections">inflections (Morphological Paradigms)</option>
+        </select>
+        <button class="primary" onclick="runLexicon()">Search</button>
+      </div>
+      <div class="chips">
+        <span class="chip" onclick="quickSearch('lex-q','کتاب',runLexicon)">کتاب</span>
+        <span class="chip" onclick="quickSearch('lex-q','محبت',runLexicon)">محبت</span>
+        <span class="chip" onclick="quickSearch('lex-q','آزادی',runLexicon)">آزادی</span>
+        <span class="chip" onclick="quickSearch('lex-q','کیا',runLexicon)">کیا (homograph)</span>
+        <span class="chip" onclick="quickSearch('lex-q','چراغ',runLexicon)">چراغ</span>
+      </div>
+      <div id="lex-status" class="status"></div>
+      <div id="lex-results" class="results"></div>
+    </section>
+
+    <!-- TAB 3: DIACRITICS & G2P -->
+    <section id="tab-diacritics" class="panel">
+      <div class="controls">
+        <input id="diac-q" type="text" placeholder="Search Urdu word for Aerab diacritics & IPA pronunciation..." value="کیا" />
+        <select id="diac-cfg">
+          <option value="diacritization">diacritization (Aerab Restoration — 31K pairs)</option>
+          <option value="g2p">g2p (Grapheme-to-Phoneme IPA — 8.6K pairs)</option>
+        </select>
+        <button class="primary" onclick="runDiacritics()">Lookup</button>
+      </div>
+      <div class="chips">
+        <span class="chip" onclick="quickSearch('diac-q','کیا',runDiacritics)">کیا</span>
+        <span class="chip" onclick="quickSearch('diac-q','کتاب',runDiacritics)">کتاب</span>
+        <span class="chip" onclick="quickSearch('diac-q','پاکستان',runDiacritics)">پاکستان</span>
+        <span class="chip" onclick="quickSearch('diac-q','دل',runDiacritics)">دل</span>
+      </div>
+      <div id="diac-status" class="status"></div>
+      <div id="diac-results" class="results"></div>
+    </section>
+
+    <!-- TAB 4: LITERATURE -->
+    <section id="tab-literature" class="panel">
+      <div class="controls">
+        <input id="lit-q" type="text" placeholder="Search classical Urdu poet, poem, story, or quote (e.g. غالب, اقبال, احمد رضا)..." value="احمد رضا خان بریلوی" />
+        <select id="lit-cfg">
+          <option value="poetry">poetry (10,736 Classical Poems, Naats &amp; Ghazals)</option>
+          <option value="prose">prose (1,355 Stories, Novels &amp; Essays)</option>
+          <option value="quotes">quotes (3,186 Quotes &amp; Proverbs)</option>
+          <option value="books">books (326 Wikibooks Chapters)</option>
+          <option value="author_attribution">author_attribution (151-Author Benchmark)</option>
+        </select>
+        <button class="primary" onclick="runLiterature()">Explore</button>
+      </div>
+      <div class="chips">
+        <span class="chip" onclick="quickSearch('lit-q','احمد رضا خان بریلوی',runLiterature)">احمد رضا خان بریلوی</span>
+        <span class="chip" onclick="quickSearch('lit-q','مرزا غالب',runLiterature)">مرزا غالب</span>
+        <span class="chip" onclick="quickSearch('lit-q','محمد اقبال',runLiterature)">محمد اقبال</span>
+        <span class="chip" onclick="quickSearch('lit-q','میر تقی میر',runLiterature)">میر تقی میر</span>
+        <span class="chip" onclick="quickSearch('lit-q','سعادت حسن منٹو',runLiterature)">سعادت حسن منٹو</span>
+      </div>
+      <div id="lit-status" class="status"></div>
+      <div id="lit-results" class="results"></div>
+    </section>
+
+    <!-- TAB 5: AHMED RAZA KHAN CORPUS -->
+    <section id="tab-ahmed-raza" class="panel">
+      <div class="controls">
+        <input id="ar-q" type="text" placeholder="Search Kanz-ul-Iman (Urdu/English/Surah) or Hadaiq-e-Bakhshish (e.g. رحمت, Al-Fatiha, نبی)..." value="رحمت" />
+        <select id="ar-cfg">
+          <option value="kanz_ul_iman">kanz_ul_iman (6,236 Trilingual Qur'an Verses: Arabic + Urdu + English)</option>
+          <option value="poetry">poetry (103 Hadaiq-e-Bakhshish Poems &amp; Naats)</option>
+          <option value="quotes_and_malfuzat">quotes_and_malfuzat (Malfuzat &amp; Quotes)</option>
+          <option value="encyclopedia_reference">encyclopedia_reference (Urdu Wikipedia Articles)</option>
+        </select>
+        <button class="primary" onclick="runAhmedRaza()">Explore</button>
+      </div>
+      <div class="chips">
+        <span class="chip" onclick="quickSearch('ar-q','رحمت',runAhmedRaza)">رحمت</span>
+        <span class="chip" onclick="quickSearch('ar-q','Al-Fatiha',runAhmedRaza)">Al-Fatiha</span>
+        <span class="chip" onclick="quickSearch('ar-q','نبی',runAhmedRaza)">نبی</span>
+        <span class="chip" onclick="quickSearch('ar-q','مدینہ',runAhmedRaza)">مدینہ</span>
+        <span class="chip" onclick="quickSearch('ar-q','mercy',runAhmedRaza)">mercy (English)</span>
+      </div>
+      <div id="ar-status" class="status"></div>
+      <div id="ar-results" class="results"></div>
+    </section>
+
+    <!-- TAB 6: WIKIPEDIA 2026 -->
+    <section id="tab-wiki" class="panel">
+      <div class="controls">
+        <input id="wiki-q" type="text" placeholder="Search Dec 2026 Urdu Wikipedia RAG passages & summaries..." value="پاکستان" />
+        <select id="wiki-cfg">
+          <option value="retrieval_passages">retrieval_passages (198,035 RAG Section Pairs)</option>
+          <option value="summarization">summarization (43,521 Body → Lead Summary Pairs)</option>
+          <option value="articles">articles (177,483 Clean Articles)</option>
+        </select>
+        <button class="primary" onclick="runWiki()">Search</button>
+      </div>
+      <div class="chips">
+        <span class="chip" onclick="quickSearch('wiki-q','پاکستان',runWiki)">پاکستان</span>
+        <span class="chip" onclick="quickSearch('wiki-q','لاہور',runWiki)">لاہور</span>
+        <span class="chip" onclick="quickSearch('wiki-q','اردو',runWiki)">اردو</span>
+        <span class="chip" onclick="quickSearch('wiki-q','سائنس',runWiki)">سائنس</span>
+      </div>
+      <div id="wiki-status" class="status"></div>
+      <div id="wiki-results" class="results"></div>
+    </section>
+
+    <footer>
+      Open-source Urdu NLP Suite by <strong>qmmughal</strong> ·
+      <a class="link" target="_blank" href="https://github.com/qmmughal/urdu-open-lexicon">Lexicon</a> ·
+      <a class="link" target="_blank" href="https://github.com/qmmughal/urdu-open-literature">Literature</a> ·
+      <a class="link" target="_blank" href="https://github.com/qmmughal/urdu-wikipedia-2026-rag-sum">Wikipedia 2026</a> ·
+      <a class="link" target="_blank" href="https://github.com/qmmughal/urdu-author-attribution">Author Model</a> ·
+      <a class="link" target="_blank" href="https://github.com/qmmughal/urdu-etymology-classifier">Etymology Model</a> ·
+      <a class="link" target="_blank" href="https://github.com/qmmughal/urdu-bpe-tokenizer">Urdu BPE Tokenizer</a> ·
+      <a class="link" target="_blank" href="https://github.com/qmmughal/urdu-nlp-eval">Eval Harness</a>
+    </footer>
+  </div>
+
+  <script>
+    const API = "https://datasets-server.huggingface.co";
+    let AUTHOR_MODEL = null;
+    let ETYM_MODEL = null;
+
+    const loadedTabs = new Set(["live-ml"]);
+    const tabLoaders = {
+      "lexicon": () => runLexicon(),
+      "diacritics": () => runDiacritics(),
+      "literature": () => runLiterature(),
+      "ahmed-raza": () => runAhmedRaza(),
+      "wiki": () => runWiki(),
+    };
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const t = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + t).classList.add("active");
+        if (!loadedTabs.has(t) && tabLoaders[t]) {
+          loadedTabs.add(t);
+          tabLoaders[t]();
+        }
+      });
+    });
+
+    function esc(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    function normalizeUrdu(text, stripDiac = false) {
+      let s = (text || "").normalize("NFC")
+        .replace(/[\u200E\u200F\u202A-\u202E\u2066-\u2069\uFEFF\u0640]/g, "")
+        .replace(/\u0643/g, "\u06A9")
+        .replace(/[\u064A\u0649]/g, "\u06CC")
+        .replace(/\u0647/g, "\u06C1");
+      if (stripDiac) s = s.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, "");
+      return s.replace(/[ \t]+/g, " ").trim();
+    }
+
+    function extractCharWbCounts(text, minN, maxN, vocabMap) {
+      const counts = new Map();
+      const words = text.toLowerCase().split(/\s+/).filter(Boolean);
+      for (const w of words) {
+        const padded = " " + w + " ";
+        for (let n = minN; n <= maxN; n++) {
+          for (let i = 0; i <= padded.length - n; i++) {
+            const gram = padded.slice(i, i + n);
+            const idx = vocabMap.get(gram);
+            if (idx !== undefined) counts.set(idx, (counts.get(idx) || 0) + 1);
+          }
+        }
+      }
+      return counts;
+    }
+
+    function extractWordCounts(text, vocabMap) {
+      const counts = new Map();
+      const tokens = text.toLowerCase().match(/[\p{L}\p{N}_]+/gu) || [];
+      for (const tok of tokens) {
+        const idx = vocabMap.get(tok);
+        if (idx !== undefined) counts.set(idx, (counts.get(idx) || 0) + 1);
+      }
+      return counts;
+    }
+
+    function toNormalizedTfidf(counts, idfArr) {
+      const weights = new Map();
+      let normSq = 0;
+      for (const [idx, tf] of counts.entries()) {
+        const val = (1.0 + Math.log(tf)) * idfArr[idx];
+        weights.set(idx, val);
+        normSq += val * val;
+      }
+      const norm = Math.sqrt(normSq) || 1.0;
+      for (const [idx, val] of weights.entries()) weights.set(idx, val / norm);
+      return weights;
+    }
+
+    function softmax(logits, temp) {
+      const scaled = logits.map(v => v * temp);
+      const maxV = Math.max(...scaled);
+      const exps = scaled.map(v => Math.exp(v - maxV));
+      const sum = exps.reduce((a, b) => a + b, 0) || 1.0;
+      return exps.map(v => v / sum);
+    }
+
+    async function loadAuthorModel() {
+      if (AUTHOR_MODEL) return AUTHOR_MODEL;
+      const res = await fetch("web_author_model.json");
+      const m = await res.json();
+      m.charMap = new Map(m.char_vocab.map((t, i) => [t, i]));
+      m.wordMap = new Map(m.word_vocab.map((t, i) => [t, i]));
+      AUTHOR_MODEL = m;
+      return m;
+    }
+
+    async function loadEtymModel() {
+      if (ETYM_MODEL) return ETYM_MODEL;
+      const res = await fetch("web_etymology_model.json");
+      const m = await res.json();
+      m.vocabMap = new Map(m.vocab.map((t, i) => [t, i]));
+      ETYM_MODEL = m;
+      return m;
+    }
+
+    async function runAuthorInference() {
+      const st = document.getElementById("aa-status");
+      const out = document.getElementById("aa-bars");
+      const text = normalizeUrdu(document.getElementById("aa-input").value, false);
+      if (!text) { st.textContent = "Please enter Urdu poetry or prose."; return; }
+      st.textContent = "Running in-browser inference...";
+      try {
+        const t0 = performance.now();
+        const m = await loadAuthorModel();
+        const cVec = toNormalizedTfidf(extractCharWbCounts(text, 2, 4, m.charMap), m.char_idf);
+        const wVec = toNormalizedTfidf(extractWordCounts(text, m.wordMap), m.word_idf);
+        const cLen = m.char_vocab.length;
+        const logits = m.labels.map((_, ci) => {
+          const row = m.q_coef[ci];
+          let s = m.intercept[ci];
+          for (const [idx, v] of cVec.entries()) s += v * row[idx] * m.scale;
+          for (const [idx, v] of wVec.entries()) s += v * row[cLen + idx] * m.scale;
+          return s;
+        });
+        const probs = softmax(logits, m.temperature);
+        const ranked = m.labels.map((lbl, i) => ({ lbl, p: probs[i] })).sort((a, b) => b.p - a.p).slice(0, 5);
+        const ms = (performance.now() - t0).toFixed(1);
+        st.textContent = `Predicted across ${m.labels.length} classical authors in ${ms} ms (client-side JS).`;
+        out.innerHTML = ranked.map(r => `
+          <div class="bar-row">
+            <span class="bar-label-ur">${esc(r.lbl)}</span>
+            <div class="bar-track"><div class="bar-fill" style="width:${(r.p * 100).toFixed(1)}%"></div></div>
+            <strong>${(r.p * 100).toFixed(1)}%</strong>
+          </div>`).join("");
+      } catch (e) {
+        st.textContent = "Error loading browser model: " + e.message;
+      }
+    }
+
+    async function runEtymologyInference() {
+      const st = document.getElementById("etym-status");
+      const out = document.getElementById("etym-bars");
+      const word = normalizeUrdu(document.getElementById("etym-input").value, true);
+      if (!word) { st.textContent = "Please enter an Urdu word."; return; }
+      st.textContent = "Classifying word origin...";
+      try {
+        const t0 = performance.now();
+        const m = await loadEtymModel();
+        const vec = toNormalizedTfidf(extractCharWbCounts(word, m.ngram_range[0], m.ngram_range[1], m.vocabMap), m.idf);
+        const logits = m.labels.map((_, ci) => {
+          const row = m.q_coef[ci];
+          let s = m.intercept[ci];
+          for (const [idx, v] of vec.entries()) s += v * row[idx] * m.scale;
+          return s;
+        });
+        const probs = softmax(logits, m.temperature);
+        const ranked = m.labels.map((lbl, i) => ({ lbl, p: probs[i] })).sort((a, b) => b.p - a.p);
+        const ms = (performance.now() - t0).toFixed(1);
+        st.textContent = `Classified "${word}" in ${ms} ms (client-side JS).`;
+        out.innerHTML = ranked.map(r => `
+          <div class="bar-row">
+            <span><strong>${esc(r.lbl)}</strong></span>
+            <div class="bar-track"><div class="bar-fill" style="width:${(r.p * 100).toFixed(1)}%"></div></div>
+            <strong>${(r.p * 100).toFixed(1)}%</strong>
+          </div>`).join("");
+      } catch (e) {
+        st.textContent = "Error loading etymology model: " + e.message;
+      }
+    }
+
+    function setAuthorSample(txt) { document.getElementById("aa-input").value = txt; runAuthorInference(); }
+    function setEtymSample(w) { document.getElementById("etym-input").value = w; runEtymologyInference(); }
+    function quickSearch(inputId, val, fn) { document.getElementById(inputId).value = val; fn(); }
+
+    function escapeSqlLike(q) {
+      return q.replace(/'/g, "''").replace(/[%_\\]/g, "");
+    }
+
+    async function queryHF(dataset, config, split, query, columns, length = 10) {
+      const rawQ = (query || "").trim();
+      const q = rawQ ? normalizeUrdu(rawQ, false) : "";
+      if (!q) {
+        const res = await fetch(`${API}/rows?dataset=${encodeURIComponent(dataset)}&config=${encodeURIComponent(config)}&split=${encodeURIComponent(split)}&offset=0&length=${length}`);
+        if (!res.ok) throw new Error(`Dataset viewer error (HTTP ${res.status}).`);
+        const data = await res.json();
+        return { rows: data.rows || [], total: data.num_rows_total ?? data.rows?.length ?? 0, fallback: false };
+      }
+
+      // Hugging Face Datasets Server /search uses an ASCII/Latin FTS tokenizer that drops Urdu/Arabic script.
+      // Use DuckDB SQL /filter with ILIKE over string columns for full UTF-8 Urdu & English matching!
+      const safe = escapeSqlLike(q);
+      const where = columns.map(c => `"${c}" ILIKE '%${safe}%'`).join(" OR ");
+      const filterUrl = `${API}/filter?dataset=${encodeURIComponent(dataset)}&config=${encodeURIComponent(config)}&split=${encodeURIComponent(split)}&where=${encodeURIComponent(where)}&offset=0&length=${length}`;
+      const res = await fetch(filterUrl);
+      if (res.ok) {
+        const data = await res.json();
+        const rows = data.rows || [];
+        // If purely Latin/ASCII query had 0 hits on string columns (e.g., English definition inside list column), also check /search.
+        if (rows.length === 0 && /^[\x20-\x7E]+$/.test(rawQ)) {
+          const sRes = await fetch(`${API}/search?dataset=${encodeURIComponent(dataset)}&config=${encodeURIComponent(config)}&split=${encodeURIComponent(split)}&query=${encodeURIComponent(rawQ)}&offset=0&length=${length}`);
+          if (sRes.ok) {
+            const sData = await sRes.json();
+            return { rows: sData.rows || [], total: sData.num_rows_total ?? sData.rows?.length ?? 0, fallback: false };
+          }
+        }
+        return { rows, total: data.num_rows_total ?? rows.length, fallback: false };
+      }
+
+      const fb = await fetch(`${API}/first-rows?dataset=${encodeURIComponent(dataset)}&config=${encodeURIComponent(config)}&split=${encodeURIComponent(split)}`);
+      if (!fb.ok) throw new Error(`Dataset viewer indexing in progress (HTTP ${res.status}). Refresh in a minute!`);
+      const data = await fb.json();
+      return { rows: (data.rows || []).slice(0, length), total: data.rows?.length || 0, fallback: true };
+    }
+
+    const LEX_COLS = {
+      lexicon: ["word", "diacritized_word", "romanization", "devanagari"],
+      en_ur_dictionary: ["english_word"],
+      ur_ur_dictionary: ["word"],
+      etymology: ["word", "diacritized_word", "etymology_text", "primary_origin_family", "primary_origin_language"],
+      transliteration: ["urdu", "urdu_diacritized", "roman_urdu", "devanagari"],
+      inflections: ["lemma", "inflected_form", "inflected_diacritized", "romanization"],
+    };
+
+    async function runLexicon() {
+      const q = document.getElementById("lex-q").value;
+      const cfg = document.getElementById("lex-cfg").value;
+      const st = document.getElementById("lex-status");
+      const out = document.getElementById("lex-results");
+      st.textContent = "Querying qmmughal/urdu-open-lexicon..."; out.innerHTML = "";
+      try {
+        const { rows, total, fallback } = await queryHF("qmmughal/urdu-open-lexicon", cfg, "train", q, LEX_COLS[cfg] || ["word"], 10);
+        st.textContent = fallback ? `Showing sample rows from ${cfg}.` : `Showing ${rows.length} of ${total.toLocaleString()} matches in ${cfg}.`;
+        out.innerHTML = rows.map(({ row }) => {
+          if (cfg === "en_ur_dictionary") return `<div class="card"><div class="card-head"><strong>${esc(row.english_word)}</strong><span class="tag">${esc(row.pos)}</span></div><div class="urdu-body">${esc((row.urdu_definitions || []).join(" ؛ "))}</div></div>`;
+          if (cfg === "ur_ur_dictionary") return `<div class="card"><div class="card-head"><span class="urdu-title">${esc(row.word)}</span><span class="tag">${esc(row.pos)}</span></div><div class="urdu-body">${esc((row.urdu_definitions || []).join(" — "))}</div></div>`;
+          if (cfg === "etymology") return `<div class="card"><div class="card-head"><span class="urdu-title">${esc(row.diacritized_word || row.word)}</span><span class="tag">${esc(row.primary_origin_family)} · ${esc(row.primary_origin_language || "—")}</span></div><p>${esc(row.etymology_text || "")}</p></div>`;
+          if (cfg === "transliteration") return `<div class="card"><div class="card-head"><span class="urdu-title">${esc(row.urdu_diacritized || row.urdu)}</span><span class="tag">${esc(row.pos)}</span></div><div class="meta"><span>Roman: <b>${esc(row.roman_urdu)}</b></span><span>Devanagari: <b>${esc(row.devanagari || "—")}</b></span></div></div>`;
+          if (cfg === "inflections") return `<div class="card"><div class="card-head"><span class="urdu-title">${esc(row.inflected_diacritized || row.inflected_form)}</span><span class="tag">Lemma: ${esc(row.lemma)} (${esc(row.pos)})</span></div><div class="meta"><span>Roman: <b>${esc(row.romanization || "—")}</b></span>${(row.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div></div>`;
+          const defs = (row.definitions || []).slice(0, 4).map(d => `<li>${esc(d)}</li>`).join("");
+          return `<div class="card"><div class="card-head"><span class="urdu-title">${esc(row.diacritized_word || row.word)}</span><span class="tag">${esc(row.pos)}</span></div><div class="meta"><span>Roman: <b>${esc(row.romanization || "—")}</b></span><span>IPA: <b>${esc((row.ipa || []).join(", ") || "—")}</b></span><span>Devanagari: <b>${esc(row.devanagari || "—")}</b></span><span>Origin: <b>${esc((row.origin_families || []).join(", ") || "—")}</b></span></div><ul style="margin-left:18px;margin-top:6px;">${defs}</ul></div>`;
+        }).join("") || `<div class="card">No matches found.</div>`;
+      } catch (e) { st.textContent = e.message; }
+    }
+
+    async function runDiacritics() {
+      const q = document.getElementById("diac-q").value;
+      const cfg = document.getElementById("diac-cfg").value;
+      const st = document.getElementById("diac-status");
+      const out = document.getElementById("diac-results");
+      st.textContent = `Querying ${cfg}...`; out.innerHTML = "";
+      try {
+        const cols = cfg === "g2p" ? ["word", "diacritized_word", "ipa", "romanization"] : ["undiacritized", "diacritized", "romanization", "lemma"];
+        const { rows, total } = await queryHF("qmmughal/urdu-open-lexicon", cfg, "train", q, cols, 12);
+        st.textContent = `Showing ${rows.length} of ${total.toLocaleString()} matches in ${cfg}.`;
+        out.innerHTML = rows.map(({ row }) => cfg === "g2p"
+          ? `<div class="card"><div class="card-head"><span class="urdu-title">${esc(row.diacritized_word || row.word)}</span><span class="tag">${esc(row.ipa)}</span></div><div class="meta"><span>Roman: <b>${esc(row.romanization || "—")}</b></span><span>POS: ${esc(row.pos)}</span></div></div>`
+          : `<div class="card"><div class="card-head"><span class="urdu-title">${esc(row.undiacritized)} → ${esc(row.diacritized)}</span>${row.is_ambiguous ? '<span class="tag warn">Ambiguous Homograph</span>' : '<span class="tag">Unambiguous</span>'}</div><div class="meta"><span>Roman: <b>${esc(row.romanization || "—")}</b></span><span>POS: ${esc(row.pos)}</span><span>Lemma: ${esc(row.lemma)}</span></div></div>`
+        ).join("") || `<div class="card">No matches found.</div>`;
+      } catch (e) { st.textContent = e.message; }
+    }
+
+    const LIT_COLS = {
+      poetry: ["author", "title", "text"],
+      prose: ["author", "title", "text"],
+      quotes: ["attribution", "quote"],
+      books: ["title", "author", "text"],
+      author_attribution: ["author", "title", "text"],
+    };
+
+    async function runLiterature() {
+      const q = document.getElementById("lit-q").value;
+      const cfg = document.getElementById("lit-cfg").value;
+      const st = document.getElementById("lit-status");
+      const out = document.getElementById("lit-results");
+      st.textContent = `Querying qmmughal/urdu-open-literature (${cfg})...`; out.innerHTML = "";
+      try {
+        const { rows, total } = await queryHF("qmmughal/urdu-open-literature", cfg, "train", q, LIT_COLS[cfg] || ["author", "title", "text"], 8);
+        st.textContent = `Showing ${rows.length} of ${total.toLocaleString()} matches in ${cfg}.`;
+        out.innerHTML = rows.map(({ row }) => {
+          if (cfg === "quotes") return `<div class="card"><div class="urdu-body">“${esc(row.quote)}”</div><div class="meta" style="margin-top:10px;"><span>— <b>${esc(row.attribution)}</b></span>${row.is_proverb ? '<span class="tag warn">Proverb / ضرب المثل</span>' : ""}<a class="link" target="_blank" href="${esc(row.url)}">Source ↗</a></div></div>`;
+          const snippet = (row.text || "").split("\n").slice(0, 10).join("\n");
+          const cls = (row.genre === "poetry" || cfg === "poetry") ? "urdu-poem" : "urdu-body";
+          return `<div class="card"><div class="card-head"><span class="urdu-title">${esc(row.title)}</span><span class="tag">${esc(row.author || "Unattributed")} · ${esc(row.word_count)} words</span></div><div class="${cls}">${esc(snippet.slice(0, 700))}</div></div>`;
+        }).join("") || `<div class="card">No matches found.</div>`;
+      } catch (e) { st.textContent = e.message; }
+    }
+
+    const AR_COLS = {
+      kanz_ul_iman: ["urdu_kanz_ul_iman", "english_kanz_ul_iman", "surah_name_english", "surah_name_arabic"],
+      poetry: ["title", "text_undiacritized", "text"],
+      quotes_and_malfuzat: ["work_title", "section", "text"],
+      encyclopedia_reference: ["title", "lead_summary", "text"],
+    };
+
+    async function runAhmedRaza() {
+      const q = document.getElementById("ar-q").value;
+      const cfg = document.getElementById("ar-cfg").value;
+      const st = document.getElementById("ar-status");
+      const out = document.getElementById("ar-results");
+      st.textContent = `Querying qmmughal/ahmed-raza-khan-urdu-corpus (${cfg})...`; out.innerHTML = "";
+      try {
+        const { rows, total } = await queryHF("qmmughal/ahmed-raza-khan-urdu-corpus", cfg, "train", q, AR_COLS[cfg] || ["text"], 8);
+        st.textContent = `Showing ${rows.length} of ${total.toLocaleString()} matches in ${cfg}.`;
+        out.innerHTML = rows.map(({ row }) => {
+          if (cfg === "kanz_ul_iman") {
+            return `<div class="card">
+              <div class="card-head">
+                <strong>Surah ${row.surah_number}: ${esc(row.surah_name_english)} (${esc(row.surah_name_arabic)}) · Ayah ${row.ayah_number}</strong>
+                <span class="tag">${esc(row.revelation_type)} · Kanz-ul-Iman</span>
+              </div>
+              <div class="urdu-body" style="font-size:1.25rem;color:#fde68a;margin-bottom:8px;">${esc(row.arabic_uthmani)}</div>
+              <div class="urdu-body" style="margin-bottom:8px;"><b>کنز الایمان:</b> ${esc(row.urdu_kanz_ul_iman)}</div>
+              <div style="color:var(--muted);font-size:0.93rem;"><b>English:</b> ${esc(row.english_kanz_ul_iman)}</div>
+            </div>`;
+          }
+          if (cfg === "poetry") {
+            const snippet = (row.text || "").split("\n").slice(0, 12).join("\n");
+            return `<div class="card"><div class="card-head"><span class="urdu-title">${esc(row.title)}</span><span class="tag">${esc(row.work_title)} · ${esc(row.couplet_count)} couplets</span></div><div class="urdu-poem">${esc(snippet.slice(0, 800))}</div></div>`;
+          }
+          if (cfg === "quotes_and_malfuzat") {
+            return `<div class="card"><div class="card-head"><span class="urdu-title">${esc(row.section || row.work_title)}</span><span class="tag">${esc(row.author)}</span></div><div class="urdu-body">${esc((row.text || "").slice(0, 750))}</div></div>`;
+          }
+          return `<div class="card"><div class="card-head"><span class="urdu-title">${esc(row.title)}</span><span class="tag">${esc(row.word_count)} words</span></div><div class="urdu-body">${esc((row.lead_summary || row.text || "").slice(0, 650))}</div></div>`;
+        }).join("") || `<div class="card">No matches found.</div>`;
+      } catch (e) { st.textContent = e.message; }
+    }
+
+    const WIKI_COLS = {
+      retrieval_passages: ["query", "title", "passage"],
+      summarization: ["title", "lead_summary"],
+      articles: ["title"],
+    };
+
+    async function runWiki() {
+      const q = document.getElementById("wiki-q").value;
+      const cfg = document.getElementById("wiki-cfg").value;
+      const st = document.getElementById("wiki-status");
+      const out = document.getElementById("wiki-results");
+      st.textContent = `Querying qmmughal/urdu-wikipedia-2026-rag-sum (${cfg})...`; out.innerHTML = "";
+      try {
+        const split = cfg === "articles" ? "train" : "test";
+        const { rows, total } = await queryHF("qmmughal/urdu-wikipedia-2026-rag-sum", cfg, split, q, WIKI_COLS[cfg] || ["title"], 8);
+        st.textContent = `Showing ${rows.length} of ${total.toLocaleString()} matches in ${cfg}/${split}.`;
+        out.innerHTML = rows.map(({ row }) => {
+          if (cfg === "summarization") return `<div class="card"><div class="card-head"><span class="urdu-title">${esc(row.title)}</span><span class="tag">${row.body_word_count} → ${row.summary_word_count} words</span></div><div class="urdu-body"><b>خلاصہ:</b> ${esc(row.lead_summary)}</div></div>`;
+          if (cfg === "retrieval_passages") return `<div class="card"><div class="card-head"><span class="urdu-title">${esc(row.query)}</span><span class="tag">${row.word_count} words</span></div><div class="urdu-body">${esc((row.passage || "").slice(0, 650))}</div></div>`;
+          return `<div class="card"><div class="card-head"><span class="urdu-title">${esc(row.title)}</span><span class="tag">${row.word_count} words</span></div><div class="urdu-body">${esc((row.lead_summary || row.text || "").slice(0, 650))}</div></div>`;
+        }).join("") || `<div class="card">No matches found.</div>`;
+      } catch (e) { st.textContent = e.message; }
+    }
+
+    [["etym-input", runEtymologyInference], ["lex-q", runLexicon], ["diac-q", runDiacritics], ["lit-q", runLiterature], ["ar-q", runAhmedRaza], ["wiki-q", runWiki]].forEach(([id, fn]) => {
+      document.getElementById(id).addEventListener("keydown", e => { if (e.key === "Enter") fn(); });
+    });
+    [["lex-cfg", runLexicon], ["diac-cfg", runDiacritics], ["lit-cfg", runLiterature], ["ar-cfg", runAhmedRaza], ["wiki-cfg", runWiki]].forEach(([id, fn]) => {
+      document.getElementById(id).addEventListener("change", () => fn());
+    });
+
+    // Run both live client-side ML models immediately on page load!
+    runAuthorInference();
+    runEtymologyInference();
+  </script>
+</body>
+</html>
