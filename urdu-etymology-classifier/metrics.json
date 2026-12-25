@@ -1,0 +1,27 @@
+{
+  "model_name": "Urdu Etymology & Loanword Origin Classifier (char_wb 1-5 + Balanced LinearSVC)",
+  "dataset": "qmmughal/urdu-open-lexicon",
+  "config": "etymology",
+  "labels": [
+    "Arabic",
+    "European",
+    "Indo-Aryan",
+    "Persian"
+  ],
+  "train_samples": 4087,
+  "validation_samples": 563,
+  "test_samples": 529,
+  "calibrated_temperature": 1.875,
+  "validation_metrics": {
+    "accuracy": 0.7140319715808171,
+    "macro_f1": 0.6458518848022041,
+    "weighted_f1": 0.712349746300592
+  },
+  "test_metrics": {
+    "accuracy": 0.718336483931947,
+    "macro_f1": 0.6886295867912067,
+    "weighted_f1": 0.7172317809791025
+  },
+  "training_seconds": 1.39,
+  "trained_at_utc": "2026-12-22T04:25:38.333714+00:00"
+}

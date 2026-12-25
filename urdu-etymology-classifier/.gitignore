@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+weights.npz
+vocab.json
+web_etymology_model.json

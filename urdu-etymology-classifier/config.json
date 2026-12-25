@@ -1,0 +1,12 @@
+{
+  "architecture": "tfidf_char_wb_linear_svc",
+  "ngram_range": [
+    1,
+    5
+  ],
+  "sublinear_tf": true,
+  "temperature": 1.875,
+  "num_labels": 4,
+  "dataset": "qmmughal/urdu-open-lexicon",
+  "dataset_config": "etymology"
+}
