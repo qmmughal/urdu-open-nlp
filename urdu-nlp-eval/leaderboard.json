@@ -1,0 +1,67 @@
+{
+  "generated_at_utc": "2026-12-22T05:01:13.789533+00:00",
+  "diacritization": {
+    "dataset": "qmmughal/urdu-open-lexicon",
+    "config": "diacritization",
+    "split": "test",
+    "num_samples": 3014,
+    "baseline": "No-Diacritic Identity Baseline (lower bound)",
+    "cer": 0.2029,
+    "exact_match": 0.0
+  },
+  "transliteration": {
+    "dataset": "qmmughal/urdu-open-lexicon",
+    "config": "transliteration",
+    "split": "test",
+    "num_samples": 4046,
+    "baseline": "Rule-based Orthographic Urdu->Roman Mapper",
+    "cer": 0.333,
+    "exact_match": 0.021
+  },
+  "g2p": {
+    "dataset": "qmmughal/urdu-open-lexicon",
+    "config": "g2p",
+    "split": "test",
+    "num_samples": 859,
+    "baseline": "Rule-based Orthographic Urdu->IPA Mapper",
+    "per_char_level": 0.5023,
+    "exact_match": 0.0175
+  },
+  "wikipedia_2026_retrieval": {
+    "dataset": "qmmughal/urdu-wikipedia-2026-rag-sum",
+    "config": "retrieval_passages",
+    "split": "test",
+    "corpus_size": 20859,
+    "num_queries": 1000,
+    "baseline": "TF-IDF (char_wb 2-4) Lexical Retrieval",
+    "mrr@10": 0.3648,
+    "recall@1": 0.269,
+    "recall@5": 0.502,
+    "recall@10": 0.592
+  },
+  "classical_author_attribution": {
+    "dataset": "qmmughal/urdu-open-literature",
+    "config": "author_attribution",
+    "split": "test",
+    "num_classes": 151,
+    "num_samples": 958,
+    "baseline": "qmmughal/urdu-author-attribution (TF-IDF + LinearSVC)",
+    "top1_accuracy": 0.8768,
+    "top3_accuracy": 0.9353,
+    "top5_accuracy": 0.9489,
+    "macro_f1": 0.8269,
+    "weighted_f1": 0.8742
+  },
+  "urdu_etymology": {
+    "dataset": "qmmughal/urdu-open-lexicon",
+    "config": "etymology",
+    "split": "test (deterministic 80/10/10)",
+    "num_classes": 4,
+    "num_samples": 529,
+    "baseline": "qmmughal/urdu-etymology-classifier (char_wb TF-IDF + LinearSVC)",
+    "accuracy": 0.7183,
+    "macro_f1": 0.6886,
+    "weighted_f1": 0.7172
+  },
+  "elapsed_seconds": 34.84
+}
