@@ -1,0 +1,28 @@
+{
+  "model_name": "TF-IDF (char_wb 2-5 + word 1-2) + Balanced LinearSVC (Temperature-Calibrated)",
+  "dataset": "qmmughal/urdu-open-literature",
+  "config": "author_attribution",
+  "num_classes": 151,
+  "num_features": 120000,
+  "train_samples": 7596,
+  "validation_samples": 992,
+  "test_samples": 958,
+  "calibrated_temperature": 12.0,
+  "validation_metrics": {
+    "top1_accuracy": 0.8961693548387096,
+    "top3_accuracy": 0.9395161290322581,
+    "top5_accuracy": 0.9526209677419355,
+    "macro_f1": 0.8348225882675936,
+    "weighted_f1": 0.8907656259114879
+  },
+  "test_metrics": {
+    "top1_accuracy": 0.8768267223382046,
+    "top3_accuracy": 0.9352818371607515,
+    "top5_accuracy": 0.9488517745302714,
+    "macro_f1": 0.8268624727383374,
+    "weighted_f1": 0.874228068493789
+  },
+  "weights_size_bytes": 23167701,
+  "training_seconds": 104.94,
+  "trained_at_utc": "2026-12-22T04:58:01.419092+00:00"
+}
