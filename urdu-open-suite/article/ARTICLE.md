@@ -33,7 +33,7 @@ Everything is bundled in our official Hugging Face Collection: **[Urdu Open NLP 
 | **`urdu-author-attribution`** *(v1.1)* | Model | 151-class zero-pickle classifier · **87.68% Top-1 / 94.89% Top-5** test accuracy (23.2 MB) | [`qmmughal/urdu-author-attribution`](https://huggingface.co/qmmughal/urdu-author-attribution) |
 | **`urdu-etymology-classifier`** | Model | 4-stratum loanword origin classifier (Arabic/Persian/Indo-Aryan/European) · **71.83% acc / 0.6886 Macro-F1** | [`qmmughal/urdu-etymology-classifier`](https://huggingface.co/qmmughal/urdu-etymology-classifier) |
 | **`urdu-open-suite`** | Space | Free Static Space (`sdk: static`) · Live client-side int8 JS ML inference + Unicode-safe dataset explorer | [`qmmughal/urdu-open-suite`](https://huggingface.co/spaces/qmmughal/urdu-open-suite) |
-| **`urdu-nlp-eval`** | Eval Harness | Reproducible 6-task benchmark suite & verified `leaderboard.json` | [GitHub: `qmmughal/urdu-nlp-eval`](https://github.com/qmmughal/urdu-nlp-eval) |
+| **`urdu-nlp-eval`** | Eval Harness | Reproducible 6-task benchmark suite & verified `leaderboard.json` | [GitHub: `urdu-nlp-eval`](https://github.com/qmmughal/urdu-open-nlp/tree/main/urdu-nlp-eval) |
 
 ---
 
@@ -207,7 +207,7 @@ That one change instantly unlocked full UTF-8 Urdu & English search across all 4
 
 ## 5. Reproducible 6-Task Baseline Leaderboard (`urdu-nlp-eval`)
 
-All baselines can be reproduced locally in ~35 seconds on CPU via [`qmmughal/urdu-nlp-eval`](https://github.com/qmmughal/urdu-nlp-eval):
+All baselines can be reproduced locally in ~35 seconds on CPU via [`urdu-nlp-eval`](https://github.com/qmmughal/urdu-open-nlp/tree/main/urdu-nlp-eval):
 
 | Benchmark Task | Dataset & Split | Samples | Baseline Model | Primary Metric | Secondary Metrics |
 | :--- | :--- | ---: | :--- | :--- | :--- |
@@ -219,8 +219,8 @@ All baselines can be reproduced locally in ~35 seconds on CPU via [`qmmughal/urd
 | **Urdu G2P (IPA)** | `urdu-open-lexicon` (`g2p/test`) | 859 | Rule-based Orthographic Mapper | **PER: 0.5023** | Exact Match: 1.75% |
 
 ```bash
-git clone https://github.com/qmmughal/urdu-nlp-eval.git
-cd urdu-nlp-eval
+git clone https://github.com/qmmughal/urdu-open-nlp.git
+cd urdu-open-nlp/urdu-nlp-eval
 pip install -r requirements.txt
 python evaluate_all.py
 ```
@@ -252,6 +252,6 @@ These baselines are intentionally lightweight and transparent — leaving huge, 
   - https://huggingface.co/qmmughal/urdu-author-attribution
   - https://huggingface.co/qmmughal/urdu-etymology-classifier
 - **Open-Source Pipeline & Evaluation Code on GitHub:**
-  - [urdu-open-lexicon](https://github.com/qmmughal/urdu-open-lexicon) · [urdu-open-literature](https://github.com/qmmughal/urdu-open-literature) · [urdu-wikipedia-2026-rag-sum](https://github.com/qmmughal/urdu-wikipedia-2026-rag-sum) · [urdu-bpe-tokenizer](https://github.com/qmmughal/urdu-bpe-tokenizer) · [urdu-author-attribution](https://github.com/qmmughal/urdu-author-attribution) · [urdu-etymology-classifier](https://github.com/qmmughal/urdu-etymology-classifier) · [urdu-open-suite](https://github.com/qmmughal/urdu-open-suite) · [urdu-nlp-eval](https://github.com/qmmughal/urdu-nlp-eval)
+  - [urdu-open-lexicon](https://github.com/qmmughal/urdu-open-nlp/tree/main/urdu-open-lexicon) · [urdu-open-literature](https://github.com/qmmughal/urdu-open-nlp/tree/main/urdu-open-literature) · [urdu-wikipedia-2026-rag-sum](https://github.com/qmmughal/urdu-open-nlp/tree/main/urdu-wikipedia-2026-rag-sum) · [urdu-bpe-tokenizer](https://github.com/qmmughal/urdu-open-nlp/tree/main/urdu-bpe-tokenizer) · [urdu-author-attribution](https://github.com/qmmughal/urdu-open-nlp/tree/main/urdu-author-attribution) · [urdu-etymology-classifier](https://github.com/qmmughal/urdu-open-nlp/tree/main/urdu-etymology-classifier) · [urdu-open-suite](https://github.com/qmmughal/urdu-open-nlp/tree/main/urdu-open-suite) · [urdu-nlp-eval](https://github.com/qmmughal/urdu-open-nlp/tree/main/urdu-nlp-eval)
 
 *All datasets and model weights are released under **CC BY-SA 4.0** (with primary classical literary works in the **Public Domain** and pipeline/evaluation code additionally licensed under **MIT**). Try the live Space, open a discussion on any repo, or submit a PR to beat the leaderboard!*

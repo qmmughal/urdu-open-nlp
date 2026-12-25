@@ -92,7 +92,7 @@ Built reproducibly from **English Wiktionary** (via [Kaikki.org / wiktextract](h
 > - 🧬 [`qmmughal/urdu-etymology-classifier`](https://huggingface.co/qmmughal/urdu-etymology-classifier) — 4-stratum Urdu Etymology & Loanword Origin Classifier (71.83% acc)
 > - 🔤 [`qmmughal/urdu-bpe-tokenizer`](https://huggingface.co/qmmughal/urdu-bpe-tokenizer) — 48K Urdu Byte-Level BPE Tokenizer (1.221 tok/word)
 > - 🌙 [`qmmughal/urdu-open-suite`](https://huggingface.co/spaces/qmmughal/urdu-open-suite) — Live interactive web explorer & in-browser AI demo
-> - 📊 [`urdu-nlp-eval`](https://github.com/qmmughal/urdu-nlp-eval) — Reproducible 6-task evaluation harness & baseline leaderboard
+> - 📊 [`urdu-nlp-eval`](https://github.com/qmmughal/urdu-open-nlp/tree/main/urdu-nlp-eval) — Reproducible 6-task evaluation harness & baseline leaderboard
 
 ## Dataset Overview (8 Configurations)
 
