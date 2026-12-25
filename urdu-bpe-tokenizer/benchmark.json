@@ -1,0 +1,107 @@
+{
+  "vocab_size": 48000,
+  "training_seconds": 111.96,
+  "trained_at_utc": "2026-12-22T04:27:50.883853+00:00",
+  "sample_sentence": "خودی کو کر بلند اتنا کہ ہر تقدیر سے پہلے، خدا بندے سے خود پوچھے بتا تیری رضا کیا ہے",
+  "sample_tokens": [
+    "Ø®ÙĪØ¯ÛĮ",
+    "ĠÚ©ÙĪ",
+    "ĠÚ©Ø±",
+    "ĠØ¨ÙĦÙĨØ¯",
+    "ĠØ§ØªÙĨØ§",
+    "ĠÚ©Ûģ",
+    "ĠÛģØ±",
+    "ĠØªÙĤØ¯ÛĮØ±",
+    "ĠØ³ÛĴ",
+    "ĠÙ¾ÛģÙĦÛĴ",
+    "ØĮ",
+    "ĠØ®Ø¯Ø§",
+    "ĠØ¨ÙĨØ¯ÛĴ",
+    "ĠØ³ÛĴ",
+    "ĠØ®ÙĪØ¯",
+    "ĠÙ¾ÙĪÚĨÚ¾ÛĴ",
+    "ĠØ¨ØªØ§",
+    "ĠØªÛĮØ±ÛĮ",
+    "ĠØ±Ø¶Ø§",
+    "ĠÚ©ÛĮØ§",
+    "ĠÛģÛĴ"
+  ],
+  "sample_token_count": 21,
+  "benchmark": {
+    "qmmughal/urdu-bpe-tokenizer (48K)": {
+      "vocab_size": 48000,
+      "wikipedia_2026_test": {
+        "tokens_per_word": 1.2208,
+        "chars_per_token": 3.9753,
+        "total_tokens": 99620,
+        "total_words": 81600
+      },
+      "classical_literature_test": {
+        "tokens_per_word": 1.2691,
+        "chars_per_token": 3.3399,
+        "total_tokens": 94495,
+        "total_words": 74457
+      }
+    },
+    "gpt2": {
+      "vocab_size": 50257,
+      "wikipedia_2026_test": {
+        "tokens_per_word": 5.9756,
+        "chars_per_token": 0.8122,
+        "total_tokens": 487611,
+        "total_words": 81600
+      },
+      "classical_literature_test": {
+        "tokens_per_word": 5.5186,
+        "chars_per_token": 0.7681,
+        "total_tokens": 410901,
+        "total_words": 74457
+      }
+    },
+    "xlm-roberta-base": {
+      "vocab_size": 250002,
+      "wikipedia_2026_test": {
+        "tokens_per_word": 1.3986,
+        "chars_per_token": 3.4701,
+        "total_tokens": 114124,
+        "total_words": 81600
+      },
+      "classical_literature_test": {
+        "tokens_per_word": 1.3467,
+        "chars_per_token": 3.1475,
+        "total_tokens": 100274,
+        "total_words": 74457
+      }
+    },
+    "google-bert/bert-base-multilingual-cased": {
+      "vocab_size": 119547,
+      "wikipedia_2026_test": {
+        "tokens_per_word": 1.7495,
+        "chars_per_token": 2.7741,
+        "total_tokens": 142758,
+        "total_words": 81600
+      },
+      "classical_literature_test": {
+        "tokens_per_word": 1.6853,
+        "chars_per_token": 2.5152,
+        "total_tokens": 125479,
+        "total_words": 74457
+      }
+    },
+    "Qwen/Qwen2.5-7B": {
+      "vocab_size": 151643,
+      "wikipedia_2026_test": {
+        "tokens_per_word": 3.1206,
+        "chars_per_token": 1.5552,
+        "total_tokens": 254637,
+        "total_words": 81600
+      },
+      "classical_literature_test": {
+        "tokens_per_word": 2.939,
+        "chars_per_token": 1.4422,
+        "total_tokens": 218831,
+        "total_words": 74457
+      }
+    }
+  }
+}
