@@ -172,11 +172,11 @@ def is_toc_or_index_page(raw_wikitext: str, cleaned_text: str) -> bool:
         links = re.findall(r"\[\[[^\]]+\]\]", raw_wikitext)
         if len(links) >= 5:
             return True
-    lines = [l for l in cleaned_text.splitlines() if l]
+    lines = [line for line in cleaned_text.splitlines() if line]
     if not lines:
         return True
     # Pure navigation list of short chapter links
-    if len(lines) >= 6 and sum(len(l.split()) <= 4 for l in lines) / len(lines) > 0.85 and "<poem" not in raw_wikitext.lower():
+    if len(lines) >= 6 and sum(len(line.split()) <= 4 for line in lines) / len(lines) > 0.85 and "<poem" not in raw_wikitext.lower():
         if len(re.findall(r"\[\[[^\]]+\]\]", raw_wikitext)) >= len(lines) * 0.6:
             return True
     return False
@@ -235,7 +235,7 @@ def parse_wikisource(xml_path: Path) -> tuple[list[dict], list[dict]]:
             work_title = meta["work_title"] or (title.split("/", 1)[0] if "/" in title else title)
             section = meta["section"] or (title.split("/", 1)[1] if "/" in title else "")
 
-            non_empty_lines = [l for l in cleaned.splitlines() if l]
+            non_empty_lines = [line for line in cleaned.splitlines() if line]
             words = cleaned.split()
             row = {
                 "title": title,
@@ -412,7 +412,7 @@ def parse_wikibooks(xml_path: Path) -> list[dict]:
             elif "دیوان غالب" in title:
                 author = "مرزا غالب"
 
-            non_empty_lines = [l for l in cleaned.splitlines() if l]
+            non_empty_lines = [line for line in cleaned.splitlines() if line]
             book_rows.append(
                 {
                     "title": title,

@@ -1,8 +1,17 @@
 # Urdu Open NLP Suite
 
+[![CI](https://github.com/qmmughal/urdu-open-nlp/actions/workflows/ci.yml/badge.svg)](https://github.com/qmmughal/urdu-open-nlp/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/license-per--folder%20CC%20BY--SA%204.0%20%2F%20MIT-blue)](#licenses)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/downloads/)
+[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-qmmughal-yellow)](https://huggingface.co/qmmughal)
+[![Space](https://img.shields.io/badge/Space-urdu--open--suite-orange)](https://huggingface.co/spaces/qmmughal/urdu-open-suite)
+[![Docs](https://img.shields.io/badge/docs-MkDocs%20Material-informational)](https://qmmughal.github.io/urdu-open-nlp/)
+
 By **Qaiser Mehmood** / **92 Logics**.
 
 Open Urdu models, datasets, and demos built on our own and openly licensed data. This repository is the public home for the suite: each former project lives in its own top-level folder, with that project's commit history kept intact. Trained weights, Parquet datasets, and live demos are published on Hugging Face; this tree holds the pipelines, evaluation code, tokenizer files, and Space sources.
+
+Documentation: [https://qmmughal.github.io/urdu-open-nlp/](https://qmmughal.github.io/urdu-open-nlp/) (enable GitHub Pages after the docs workflow publishes the `gh-pages` branch).
 
 ## Folders
 
@@ -45,6 +54,41 @@ These Hub pages belong to the same suite. Models and datasets live on Hugging Fa
 
 Collection: [Urdu Open NLP Suite](https://huggingface.co/collections/qmmughal/urdu-open-nlp-suite-6b29fd1ddb19b86952673e0f)
 
+Hub profile: [huggingface.co/qmmughal](https://huggingface.co/qmmughal)
+
+## Quickstart
+
+```bash
+git clone https://github.com/qmmughal/urdu-open-nlp.git
+cd urdu-open-nlp
+python3 -m pip install -r requirements-dev.txt
+ruff check .
+python scripts/ci_smoke.py
+```
+
+Load a published dataset or the tokenizer from Hugging Face:
+
+```python
+from datasets import load_dataset
+from transformers import AutoTokenizer
+
+lexicon = load_dataset("qmmughal/urdu-open-lexicon", "lexicon", split="train")
+tok = AutoTokenizer.from_pretrained("qmmughal/urdu-bpe-tokenizer")
+print(lexicon[0]["word"], tok.tokenize("اردو زبان"))
+```
+
+Install the text cleaner and run the cheap unit tests:
+
+```bash
+pip install -e "./urdu-text-clean[dev]"
+pytest -q urdu-text-clean/tests
+
+pip install -r urdu-open-lexicon/requirements.txt pytest
+pytest -q urdu-open-lexicon/tests
+```
+
+See each folder README for training, evaluation, and Hub upload commands. Those heavier jobs download models or Parquet files and are not run in CI.
+
 ## Licenses
 
 Each folder keeps its own license file. There is no single root license that replaces those files.
@@ -56,6 +100,25 @@ Each folder keeps its own license file. There is no single root license that rep
 - [`urdu-author-attribution/LICENSE`](urdu-author-attribution/LICENSE): CC BY-SA 4.0 for the model weights; training and inference scripts are additionally MIT.
 - [`urdu-etymology-classifier/LICENSE`](urdu-etymology-classifier/LICENSE): CC BY-SA 4.0 (derived from the lexicon); code additionally MIT.
 - [`urdu-bpe-tokenizer/LICENSE`](urdu-bpe-tokenizer/LICENSE): CC BY-SA 4.0; tokenizer training and upload scripts additionally MIT.
-- [`urdu-open-suite`](urdu-open-suite): the Space card declares `cc-by-sa-4.0`; that folder has no separate `LICENSE` file.
+- [`urdu-open-suite/LICENSE`](urdu-open-suite/LICENSE): CC BY-SA 4.0, matching the Hugging Face Space card (`license: cc-by-sa-4.0`).
+- [`urdu-text-clean/LICENSE`](urdu-text-clean/LICENSE): MIT License for the pip-installable text cleaner.
 
 Read the `LICENSE` file inside a folder before reusing that folder's code, data, or weights.
+
+## Citation
+
+If you use this suite, please cite Qaiser Mehmood / 92 Logics. Machine-readable metadata is in [`CITATION.cff`](CITATION.cff).
+
+```bibtex
+@software{mehmood_urdu_open_nlp_2026,
+  author       = {Qaiser Mehmood},
+  title        = {Urdu Open NLP Suite},
+  year         = {2026},
+  organization = {92 Logics},
+  url          = {https://github.com/qmmughal/urdu-open-nlp}
+}
+```
+
+## Contributing
+
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md). Please keep pull requests focused and leave folder license terms unchanged.

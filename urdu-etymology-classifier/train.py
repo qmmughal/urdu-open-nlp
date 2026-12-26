@@ -90,11 +90,14 @@ def main() -> None:
     for w, lbl in word_to_label.items():
         sp = assign_split(w)
         if sp == "train":
-            X_train.append(w); y_train.append(lbl)
+            X_train.append(w)
+            y_train.append(lbl)
         elif sp == "validation":
-            X_val.append(w); y_val.append(lbl)
+            X_val.append(w)
+            y_val.append(lbl)
         else:
-            X_test.append(w); y_test.append(lbl)
+            X_test.append(w)
+            y_test.append(lbl)
 
     print(f"Urdu Etymology dataset: train={len(X_train)}, val={len(X_val)}, test={len(X_test)}", flush=True)
 

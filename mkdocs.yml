@@ -1,0 +1,75 @@
+site_name: Urdu Open NLP Suite
+site_description: Open Urdu datasets, models, tokenizer, evaluation harness, and live demos by Qaiser Mehmood / 92 Logics.
+site_url: https://qmmughal.github.io/urdu-open-nlp/
+repo_url: https://github.com/qmmughal/urdu-open-nlp
+repo_name: qmmughal/urdu-open-nlp
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: green
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: green
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets:
+      base_path: ["."]
+
+hooks:
+  - scripts/mkdocs_hooks.py
+
+nav:
+  - Home: index.md
+  - Getting started: getting-started.md
+  - Projects:
+      - Overview: projects/index.md
+      - urdu-open-suite: projects/urdu-open-suite.md
+      - urdu-nlp-eval: projects/urdu-nlp-eval.md
+      - urdu-etymology-classifier: projects/urdu-etymology-classifier.md
+      - urdu-bpe-tokenizer: projects/urdu-bpe-tokenizer.md
+      - urdu-author-attribution: projects/urdu-author-attribution.md
+      - urdu-wikipedia-2026-rag-sum: projects/urdu-wikipedia-2026-rag-sum.md
+      - urdu-open-literature: projects/urdu-open-literature.md
+      - urdu-open-lexicon: projects/urdu-open-lexicon.md
+      - urdu-text-clean: projects/urdu-text-clean.md
+  - Hugging Face: huggingface.md
+  - Licenses: licenses.md
+  - Citation: citation.md
+  - Contributing: contributing.md
+  - Changelog: changelog.md
+  - Release notes:
+      - v1.0.0 draft: releases/v1.0.0.md

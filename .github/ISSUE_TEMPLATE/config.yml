@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Hugging Face profile
+    url: https://huggingface.co/qmmughal
+    about: Published models, datasets, and Spaces for the Urdu Open NLP Suite
+  - name: Live suite Space
+    url: https://huggingface.co/spaces/qmmughal/urdu-open-suite
+    about: Browser explorer and in-browser demos

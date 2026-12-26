@@ -24,7 +24,7 @@ def upload(repo_id: str, private: bool = False) -> str:
 
     print(f"Authenticated as: {username}")
     print(f"Creating/ensuring dataset repo: {repo_id} (private={private})")
-    repo_url = api.create_repo(
+    api.create_repo(
         repo_id=repo_id,
         repo_type="dataset",
         private=private,
