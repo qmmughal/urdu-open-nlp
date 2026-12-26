@@ -1,0 +1,28 @@
+[project]
+name = "urdu-open-nlp"
+version = "1.0.0"
+description = "Urdu Open NLP Suite: datasets, models, tokenizer, evaluation harness, and live demos."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "Qaiser Mehmood" },
+]
+keywords = ["urdu", "nlp", "tokenizer", "dataset"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+extend-exclude = [
+  "site",
+  ".venv",
+  "venv",
+]
+
+[tool.ruff.lint]
+# Classic Ruff defaults: pyflakes plus the pycodestyle error groups that catch
+# real defects. Style-only rules are left off so existing research scripts stay
+# lint-clean without rewriting pipeline logic.
+select = ["E4", "E7", "E9", "F"]
+
+[tool.pytest.ini_options]
+addopts = "-q"

@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: If you use the Urdu Open NLP Suite, please cite it as below.
+title: Urdu Open NLP Suite
+type: software
+authors:
+  - family-names: Mehmood
+    given-names: Qaiser
+    affiliation: 92 Logics
+abstract: >-
+  Open Urdu datasets, a 48K Byte-Level BPE tokenizer, zero-pickle classifiers,
+  a reproducible evaluation harness, and live Hugging Face demos published by
+  Qaiser Mehmood / 92 Logics.
+keywords:
+  - urdu
+  - nlp
+  - tokenizer
+  - dataset
+  - evaluation
+license: CC-BY-SA-4.0
+repository-code: https://github.com/qmmughal/urdu-open-nlp
+url: https://huggingface.co/qmmughal
+date-released: "2026-12-26"
+version: "1.0.0"

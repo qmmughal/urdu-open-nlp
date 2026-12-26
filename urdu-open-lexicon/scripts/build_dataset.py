@@ -587,9 +587,9 @@ def parse_urwiktionary(xml_bz2_path: Path) -> tuple[list[dict], list[dict]]:
                 if not defs and not has_numbered_prose:
                     plain_all = clean_wikitext_line(
                         "\n".join(
-                            l
-                            for l in lines
-                            if not l.strip().startswith(("[[زمرہ:", "[[Category:", "==", "{{", "[["))
+                            line
+                            for line in lines
+                            if not line.strip().startswith(("[[زمرہ:", "[[Category:", "==", "{{", "[["))
                         )
                     )
                     # Strip leading headword echo
