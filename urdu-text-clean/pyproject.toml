@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "urdu-text-clean"
+version = "0.1.0"
+description = "Pure-Python Urdu text normalization, numeral conversion, sentence splitting, and tokenization."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [
+  { name = "Qaiser Mehmood" },
+]
+keywords = ["urdu", "nlp", "normalization", "tokenization", "roman-urdu"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Natural Language :: Urdu",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Text Processing :: Linguistic",
+]
+dependencies = []
+
+[project.optional-dependencies]
+translit = ["gradio_client>=1.0"]
+dev = ["pytest>=7.0", "build>=1.0"]
+
+[project.scripts]
+urdu-clean = "urdutextclean.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/qmmughal/urdu-open-nlp/tree/main/urdu-text-clean"
+Repository = "https://github.com/qmmughal/urdu-open-nlp"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/urdutextclean"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src",
+  "/tests",
+  "/LICENSE",
+  "/README.md",
+  "/pyproject.toml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
