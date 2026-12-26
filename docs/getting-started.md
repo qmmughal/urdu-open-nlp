@@ -30,11 +30,21 @@ ids = tok.encode(text, add_special_tokens=False)
 print(len(text.split()), "words ->", len(ids), "tokens")
 ```
 
-## Run local unit tests
-
-The dataset folders ship CPU unit tests that do not download Hub snapshots:
+## Install the text cleaner
 
 ```bash
+pip install -e "./urdu-text-clean[dev]"
+python -c "from urdutextclean import normalize; print(normalize('يه كتاب ہے?'))"
+```
+
+## Run local unit tests
+
+The dataset folders and `urdu-text-clean` ship CPU unit tests that do not download Hub snapshots:
+
+```bash
+pip install -e "./urdu-text-clean[dev]"
+pytest -q urdu-text-clean/tests
+
 pip install -r urdu-open-lexicon/requirements.txt pytest
 pytest -q urdu-open-lexicon/tests
 

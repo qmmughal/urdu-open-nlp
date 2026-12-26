@@ -12,5 +12,6 @@ Each former repository lives in its own top-level folder. Hugging Face remains t
 | [urdu-wikipedia-2026-rag-sum](urdu-wikipedia-2026-rag-sum.md) | Wikipedia 2026 RAG and summarization dataset | [Dataset](https://huggingface.co/datasets/qmmughal/urdu-wikipedia-2026-rag-sum) |
 | [urdu-open-literature](urdu-open-literature.md) | Classical literature and humanities corpus | [Dataset](https://huggingface.co/datasets/qmmughal/urdu-open-literature) |
 | [urdu-open-lexicon](urdu-open-lexicon.md) | Lexicon and multi-task linguistic suite | [Dataset](https://huggingface.co/datasets/qmmughal/urdu-open-lexicon) |
+| [urdu-text-clean](urdu-text-clean.md) | Pip-installable Urdu text cleaner | Optional Space: [roman-urdu-transliterator](https://huggingface.co/spaces/qmmughal/roman-urdu-transliterator) |
 
 Related Hub releases that do not have a dedicated folder in this tree are listed on the [Hugging Face](../huggingface.md) page.

@@ -10,6 +10,7 @@ Open Urdu models, datasets, and demos built on openly licensed and public-domain
 - A 48,000-vocabulary Byte-Level BPE tokenizer trained for Urdu
 - Zero-pickle classifiers for classical author attribution and etymology
 - A reproducible six-task evaluation harness
+- A pip-installable Urdu text cleaner (`urdu-text-clean`)
 - Live Spaces, including an in-browser explorer
 
 Start with [Getting started](getting-started.md) or browse the [project overview](projects/index.md).

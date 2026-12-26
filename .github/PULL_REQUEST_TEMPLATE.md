@@ -12,6 +12,7 @@ Describe the change and why it belongs in this monorepo.
 - [ ] `urdu-wikipedia-2026-rag-sum`
 - [ ] `urdu-open-literature`
 - [ ] `urdu-open-lexicon`
+- [ ] `urdu-text-clean`
 - [ ] Root docs / CI / community files
 
 ## Checklist

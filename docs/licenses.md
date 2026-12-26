@@ -12,3 +12,4 @@ Each folder keeps its own license file. There is no single root license that rep
 | `urdu-etymology-classifier` | [LICENSE](https://github.com/qmmughal/urdu-open-nlp/blob/main/urdu-etymology-classifier/LICENSE) | CC BY-SA 4.0 (derived from the lexicon); code additionally MIT |
 | `urdu-bpe-tokenizer` | [LICENSE](https://github.com/qmmughal/urdu-open-nlp/blob/main/urdu-bpe-tokenizer/LICENSE) | CC BY-SA 4.0; tokenizer training and upload scripts additionally MIT |
 | `urdu-open-suite` | [LICENSE](https://github.com/qmmughal/urdu-open-nlp/blob/main/urdu-open-suite/LICENSE) | CC BY-SA 4.0, matching the Hugging Face Space card |
+| `urdu-text-clean` | [LICENSE](https://github.com/qmmughal/urdu-open-nlp/blob/main/urdu-text-clean/LICENSE) | MIT License for the pip-installable text cleaner |

@@ -13,7 +13,8 @@ Draft notes for the first tagged monorepo release. The repository owner will cre
 
 ### Added
 
-- Monorepo hub for eight Urdu NLP projects, with each folder keeping its original history, README, and license file.
+- Monorepo hub for the Urdu NLP projects, with each folder keeping its original history, README, and license file.
+- Pip-installable `urdu-text-clean` package for Unicode normalization, digit conversion, sentence splitting, and tokenization.
 - Root README with CI, license, Python, and Hugging Face badges, a project table, quickstart, and citation.
 - `CITATION.cff` naming Qaiser Mehmood / 92 Logics.
 - MkDocs Material documentation that republishes each project README.
@@ -26,4 +27,4 @@ Draft notes for the first tagged monorepo release. The repository owner will cre
 ### Notes
 
 - Dataset Parquet files and most model weights remain on Hugging Face rather than in Git.
-- Each folder keeps its own license terms. The evaluation harness is MIT; most datasets, models, the tokenizer, and the suite Space are CC BY-SA 4.0.
+- Each folder keeps its own license terms. The evaluation harness and `urdu-text-clean` are MIT; most datasets, models, the tokenizer, and the suite Space are CC BY-SA 4.0.

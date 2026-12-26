@@ -38,6 +38,9 @@ pytest -q urdu-open-literature/tests
 pip install -r urdu-wikipedia-2026-rag-sum/requirements.txt pytest
 pytest -q urdu-wikipedia-2026-rag-sum/tests
 
+pip install -e "./urdu-text-clean[dev]"
+pytest -q urdu-text-clean/tests
+
 pip install mkdocs-material
 mkdocs build --strict
 ```

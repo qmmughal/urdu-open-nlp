@@ -65,6 +65,7 @@ nav:
       - urdu-wikipedia-2026-rag-sum: projects/urdu-wikipedia-2026-rag-sum.md
       - urdu-open-literature: projects/urdu-open-literature.md
       - urdu-open-lexicon: projects/urdu-open-lexicon.md
+      - urdu-text-clean: projects/urdu-text-clean.md
   - Hugging Face: huggingface.md
   - Licenses: licenses.md
   - Citation: citation.md

@@ -77,9 +77,12 @@ tok = AutoTokenizer.from_pretrained("qmmughal/urdu-bpe-tokenizer")
 print(lexicon[0]["word"], tok.tokenize("اردو زبان"))
 ```
 
-Run the cheap dataset unit tests:
+Install the text cleaner and run the cheap unit tests:
 
 ```bash
+pip install -e "./urdu-text-clean[dev]"
+pytest -q urdu-text-clean/tests
+
 pip install -r urdu-open-lexicon/requirements.txt pytest
 pytest -q urdu-open-lexicon/tests
 ```
@@ -98,6 +101,7 @@ Each folder keeps its own license file. There is no single root license that rep
 - [`urdu-etymology-classifier/LICENSE`](urdu-etymology-classifier/LICENSE): CC BY-SA 4.0 (derived from the lexicon); code additionally MIT.
 - [`urdu-bpe-tokenizer/LICENSE`](urdu-bpe-tokenizer/LICENSE): CC BY-SA 4.0; tokenizer training and upload scripts additionally MIT.
 - [`urdu-open-suite/LICENSE`](urdu-open-suite/LICENSE): CC BY-SA 4.0, matching the Hugging Face Space card (`license: cc-by-sa-4.0`).
+- [`urdu-text-clean/LICENSE`](urdu-text-clean/LICENSE): MIT License for the pip-installable text cleaner.
 
 Read the `LICENSE` file inside a folder before reusing that folder's code, data, or weights.
 
