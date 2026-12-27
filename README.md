@@ -11,7 +11,7 @@ By **Qaiser Mehmood** / **92 Logics**.
 
 Open Urdu models, datasets, and demos built on our own and openly licensed data. This repository is the public home for the suite: each former project lives in its own top-level folder, with that project's commit history kept intact. Trained weights, Parquet datasets, and live demos are published on Hugging Face; this tree holds the pipelines, evaluation code, tokenizer files, and Space sources.
 
-Documentation: [https://qmmughal.github.io/urdu-open-nlp/](https://qmmughal.github.io/urdu-open-nlp/) (enable GitHub Pages after the docs workflow publishes the `gh-pages` branch).
+Documentation: [https://qmmughal.github.io/urdu-open-nlp/](https://qmmughal.github.io/urdu-open-nlp/).
 
 ## Folders
 
