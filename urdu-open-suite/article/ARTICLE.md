@@ -1,4 +1,4 @@
-# Building the Urdu Open NLP Suite: 62M+ Words of Clean Datasets, a 48K Urdu Tokenizer, Zero-Pickle Models, and a Free In-Browser AI Playground
+# Building the Urdu Open NLP Suite: ~62M Words of Clean Datasets, a 48K Urdu Tokenizer, Zero-Pickle Models, and a Free In-Browser AI Playground
 
 ![Urdu Open NLP Suite](banner.jpg)
 
@@ -10,12 +10,12 @@
 
 Despite being spoken by over **230 million people** worldwide, **Urdu (اردو)** remains severely underserved in open-source NLP tooling and benchmarks. When working on Urdu models today, practitioners repeatedly hit the same bottlenecks:
 
-1. **Severe tokenization bloat in multilingual LLMs:** Popular tokenizers fragment Urdu script into 2.5× to 4.9× more tokens per word than English (`3.12` tokens/word in Qwen2.5-7B, `5.98` in GPT-2), shrinking effective context windows and multiplying compute costs.
+1. **Severe tokenization bloat in multilingual LLMs:** Popular tokenizers fragment Urdu script into far more tokens per word than necessary (`3.12` tokens/word in Qwen2.5-7B, `5.98` in GPT-2), shrinking effective context windows and multiplying compute costs.
 2. **Missing structured linguistic datasets:** Clean, zero-leakage benchmarks for **Aerab (diacritic) restoration**, **Grapheme-to-Phoneme (IPA)** for TTS/ASR, **multi-script Urdu ↔ Roman Urdu ↔ Devanagari transliteration**, **morphological inflection paradigms**, and **etymology** are scattered, unnormalized, or locked behind restrictive licenses.
-3. **Humanities and classical literature blind spots:** Multilingual benchmarks consistently show LLMs lagging sharply on Urdu humanities, classical poetry (*ghazal*, *naat*, *nazm*), and literary prose compared to STEM tasks — largely because clean, deduplicated classical Urdu corpora are scarce.
+3. **Humanities and classical literature blind spots:** Multilingual benchmarks consistently show LLMs lagging sharply on Urdu humanities, classical poetry (*ghazal*, *nazm*), and literary prose compared to STEM tasks — largely because clean, deduplicated classical Urdu corpora are scarce.
 4. **Stale encyclopedic corpora and messy wikitext:** Existing Wikipedia dumps are outdated or still contain broken templates, `<ref>` tags, and hundreds of thousands of one-line bot stubs.
 
-To address these gaps in one cohesive, reproducible effort, we built and open-sourced the **Urdu Open NLP Suite** under [`qmmughal`](https://huggingface.co/qmmughal): **4 strictly cleaned Apache Parquet datasets (62M+ Urdu words across 21 configs)**, **1 dedicated 48K Byte-Level BPE tokenizer**, **2 zero-pickle classical & linguistic classifiers**, **1 live static Hugging Face Space with in-browser JS ML inference**, and **1 reproducible 6-task evaluation harness**.
+To address these gaps in one cohesive, reproducible effort, we built and open-sourced the **Urdu Open NLP Suite** under [`qmmughal`](https://huggingface.co/qmmughal): **3 strictly cleaned Apache Parquet datasets (~62M Urdu words across 17 configs)**, **1 dedicated 48K Byte-Level BPE tokenizer**, **2 zero-pickle classical & linguistic classifiers**, **1 live static Hugging Face Space with in-browser JS ML inference**, and **1 reproducible 6-task evaluation harness**.
 
 ---
 
@@ -26,18 +26,17 @@ Everything is bundled in our official Hugging Face Collection: **[Urdu Open NLP 
 | Resource | Type | Scale / Highlights | Hugging Face Hub |
 | :--- | :--- | :--- | :--- |
 | **`urdu-open-lexicon`** | Dataset | 190,548 rows · 8 Parquet configs (Lexicon, Aerab, G2P, Transliteration, Inflections, Etymology, EN↔UR & UR→UR Dicts) | [`qmmughal/urdu-open-lexicon`](https://huggingface.co/datasets/qmmughal/urdu-open-lexicon) |
-| **`urdu-open-literature`** *(v1.1)* | Dataset | 6.52M words · 13,030 deduplicated works · 1,038 authors · 6 configs (incl. 151-author benchmark) | [`qmmughal/urdu-open-literature`](https://huggingface.co/datasets/qmmughal/urdu-open-literature) |
-| **`ahmed-raza-khan-urdu-corpus`** | Dataset | 199,436 primary Urdu words · 103 *Hadaiq-e-Bakhshish* poems + 6,236 trilingual *Kanz-ul-Iman* verses | [`qmmughal/ahmed-raza-khan-urdu-corpus`](https://huggingface.co/datasets/qmmughal/ahmed-raza-khan-urdu-corpus) |
+| **`urdu-open-literature`** | Dataset | 6.52M words · 13,030 deduplicated works · 1,038 authors · 6 configs (incl. 151-author benchmark) | [`qmmughal/urdu-open-literature`](https://huggingface.co/datasets/qmmughal/urdu-open-literature) |
 | **`urdu-wikipedia-2026-rag-sum`** | Dataset | 55.36M words · 419,039 rows · 3 configs (177K Dec 2026 articles, 43.5K summaries, 198K RAG passages) | [`qmmughal/urdu-wikipedia-2026-rag-sum`](https://huggingface.co/datasets/qmmughal/urdu-wikipedia-2026-rag-sum) |
 | **`urdu-bpe-tokenizer`** | Tokenizer | 48,000-vocab Byte-Level BPE · **1.221 tok/word** (2.56× fewer tokens than Qwen2.5-7B) | [`qmmughal/urdu-bpe-tokenizer`](https://huggingface.co/qmmughal/urdu-bpe-tokenizer) |
-| **`urdu-author-attribution`** *(v1.1)* | Model | 151-class zero-pickle classifier · **87.68% Top-1 / 94.89% Top-5** test accuracy (23.2 MB) | [`qmmughal/urdu-author-attribution`](https://huggingface.co/qmmughal/urdu-author-attribution) |
+| **`urdu-author-attribution`** | Model | 151-class zero-pickle classifier · **87.68% Top-1 / 94.89% Top-5** test accuracy (23.2 MB) | [`qmmughal/urdu-author-attribution`](https://huggingface.co/qmmughal/urdu-author-attribution) |
 | **`urdu-etymology-classifier`** | Model | 4-stratum loanword origin classifier (Arabic/Persian/Indo-Aryan/European) · **71.83% acc / 0.6886 Macro-F1** | [`qmmughal/urdu-etymology-classifier`](https://huggingface.co/qmmughal/urdu-etymology-classifier) |
 | **`urdu-open-suite`** | Space | Free Static Space (`sdk: static`) · Live client-side int8 JS ML inference + Unicode-safe dataset explorer | [`qmmughal/urdu-open-suite`](https://huggingface.co/spaces/qmmughal/urdu-open-suite) |
-| **`urdu-nlp-eval`** | Eval Harness | Reproducible 6-task benchmark suite & verified `leaderboard.json` | [GitHub: `urdu-nlp-eval`](https://github.com/qmmughal/urdu-open-nlp/tree/main/urdu-nlp-eval) |
+| **`urdu-nlp-eval`** | Eval Harness | Reproducible 6-task benchmark suite & verified `leaderboard.json` | [GitHub: `qmmughal/urdu-open-nlp/urdu-nlp-eval`](https://github.com/qmmughal/urdu-open-nlp/tree/main/urdu-nlp-eval) |
 
 ---
 
-## 1. Four Clean, Strictly Validated Urdu Datasets
+## 1. Three Clean, Strictly Validated Urdu Datasets
 
 Every dataset in the suite shares the same engineering contract:
 - **Strict Urdu Unicode Normalization:** NFC normalization converting stray Arabic codepoints into standard Urdu equivalents (`ك` → `ک`, `ي`/`ى` → `ی`, `ه` → `ہ`), stripping Tatweel (`ـ`) and invisible BiDi/BOM control characters while preserving **ZWNJ (`\u200C`)** and **Alef Madda (`آ`)**.
@@ -72,50 +71,28 @@ g2p = load_dataset("qmmughal/urdu-open-lexicon", "g2p", split="test")
 
 ---
 
-### 1.2 `qmmughal/urdu-open-literature` v1.1 (6.52M Words, 1,038 Authors)
+### 1.2 `qmmughal/urdu-open-literature` (6.52M Words, 1,038 Authors)
 
-Compiled from Urdu Wikisource, Urdu Wikiquote, Urdu Wikibooks, and the public-domain *Hadaiq-e-Bakhshish* diwan, [`qmmughal/urdu-open-literature`](https://huggingface.co/datasets/qmmughal/urdu-open-literature) preserves poetic line breaks, stanza structure, and author attribution across **6 Parquet configs**:
+Compiled from Urdu Wikisource, Urdu Wikiquote, Urdu Wikibooks, and public-domain classical poetry collections, [`qmmughal/urdu-open-literature`](https://huggingface.co/datasets/qmmughal/urdu-open-literature) preserves poetic line breaks, stanza structure, and author attribution across **6 Parquet configs**:
 
 - **`all` (13,030 rows, 6,524,297 words, 1,038 authors):** Unified deduplicated corpus.
-- **`poetry` (10,736 rows):** Ghazals, naats, salams, nazms, rubaiyat, qasidas, and masnavis.
+- **`poetry` (10,736 rows):** Ghazals, nazms, rubaiyat, qasidas, masnavis, and more.
 - **`prose` (1,355 rows):** Classical short stories, novels, essays, and literary criticism (*Aab-e-Hayat*, *Fasana-e-Ajaib*, Saadat Hasan Manto, etc.).
 - **`quotes` (3,186 rows):** Attributed aphorisms and `220` Urdu proverbs (*ضرب الامثال*) across `706` figures and topics.
 - **`books` (326 rows):** Literary and educational chapters from Urdu Wikibooks.
-- **`author_attribution` (9,546 rows, 151 classes):** Deterministic zero-overlap benchmark (`train`: 7,596 / `val`: 992 / `test`: 958) covering every classical author with ≥20 works — led by Allama Muhammad Iqbal (639), Mir Taqi Mir (589), Mirza Ghalib (342), Nazeer Akbarabadi (279), Mushafi (273), Saadat Hasan Manto (196), Daagh Dehlvi (179), Akbar Allahabadi (148), and Imam Ahmed Raza Khan Barelvi (103, #16 in the corpus).
+- **`author_attribution` (9,546 rows, 151 classes):** Deterministic zero-overlap benchmark (`train`: 7,596 / `val`: 992 / `test`: 958) covering every classical author with ≥20 works — led by Allama Muhammad Iqbal (639), Mir Taqi Mir (589), Mirza Ghalib (342), Nazeer Akbarabadi (279), Mushafi (273), Saadat Hasan Manto (196), Daagh Dehlvi (179), and Akbar Allahabadi (148).
 
 ---
 
-### 1.3 `qmmughal/ahmed-raza-khan-urdu-corpus` (Public Domain, 199K Primary Urdu Words)
-
-Imam Ahmed Raza Khan Barelvi (`احمد رضا خان بریلوی`, 1856–1921) made a monumental contribution to classical Urdu poetry and translational prose. [`qmmughal/ahmed-raza-khan-urdu-corpus`](https://huggingface.co/datasets/qmmughal/ahmed-raza-khan-urdu-corpus) curates his authentic **public-domain** Urdu works into **4 clean Apache Parquet configurations (6,349 total rows)**:
-
-| Config | Description | Rows | Primary Urdu Words |
-| :--- | :--- | ---: | ---: |
-| **`poetry`** *(default)* | Deduplicated *Hadaiq-e-Bakhshish* (`حدائق بخشش`) — *Naats*, *Salams*, *Hamds*, *Manqabats*, *Qasidas* (**2,306 couplets**), with both original diacritized and undiacritized text | 103 | 39,677 |
-| **`kanz_ul_iman`** | Complete ***Kanz-ul-Iman*** (`کنز الایمان`, 1911) — all **114 Surahs / 6,236 Ayahs** aligned verse-for-verse across **Arabic (Uthmani)**, **Urdu (*Kanz-ul-Iman*)**, and **English** | 6,236 | 159,685 |
-| **`quotes_and_malfuzat`** | Cleaned Urdu sayings & *Malfuzat* excerpts from Urdu Wikiquote | 3 | 74 |
-| **`encyclopedia_reference`** | Biographical & bibliographical reference articles from December 2026 Urdu Wikipedia | 7 | — |
-
-> **Data-Quality Note:** While building this corpus, we deliberately rejected garbled Nastaliq OCR scans from archival dumps and caught a mislabeled upstream Quran API edition (`ur.ahmedraza` returned Arabic text instead of Urdu!), switching to the verified `ur.kanzuliman` edition and applying space/diacritic-stripped fingerprinting to eliminate near-duplicate poem titles. Clean data beats noisy volume every time.
-
-```python
-from datasets import load_dataset
-
-kanz = load_dataset("qmmughal/ahmed-raza-khan-urdu-corpus", "kanz_ul_iman", split="train")
-print(kanz[0]["arabic_uthmani"])
-print(kanz[0]["urdu_kanz_ul_iman"])
-print(kanz[0]["english_kanz_ul_iman"])
-```
-
----
-
-### 1.4 `qmmughal/urdu-wikipedia-2026-rag-sum` (55.36M Words, 419,039 Rows)
+### 1.3 `qmmughal/urdu-wikipedia-2026-rag-sum` (55.36M Words, 419,039 Rows)
 
 We parsed all **736,158** main-namespace pages from the **December 2026** Urdu Wikipedia dump (`urwiki-latest-pages-articles.xml.bz2`), filtering out ~558K redirects, disambiguation pages, and one-line bot stubs (`≥60` words and `≥65%` Urdu script required) and stripping reference/external-link/gallery boilerplate to yield **0 residual wikitext artifacts** across three task-ready configs:
 
 - **`articles` (177,483 rows, 55,363,347 words):** Clean full-text encyclopedic pretraining corpus.
 - **`summarization` (43,521 rows — 34,801 / 4,243 / 4,477):** Article section bodies (`≥80` words) paired with encyclopedia lead summaries (`25–250` words).
 - **`retrieval_passages` (198,035 rows — 157,737 / 19,439 / 20,859):** Section-level RAG & dense retrieval pairs mapping `query = "<title> — <section_heading>"` to cleaned section passages (`40–600` words).
+
+> **Performance Note:** A single-threaded `bz2` reader with a nested-quantifier link regex timed out on the full dump. Rewriting the regexes to run in linear time, decompressing with native `bzip2 -dc`, and fanning pages out to a 4-worker `multiprocessing.Pool` processed all 736,158 pages in about 7 minutes on a 4-vCPU CPU-only machine.
 
 ---
 
@@ -152,7 +129,7 @@ assert tok.decode(ids) == text
 
 Rather than shipping opaque `.pkl` / `.joblib` files that carry pickle deserialization risks and break across `scikit-learn` upgrades, both classifiers in our suite serialize purely to **compressed NumPy (`weights.npz`: float16 `coef` + float32 `intercept` & IDF) + plain JSON (`vocab.json`, `labels.json`, `config.json`)** — saving in under a second and loading safely anywhere.
 
-### 3.1 Classical Urdu Author Attribution (`qmmughal/urdu-author-attribution` v1.1)
+### 3.1 Classical Urdu Author Attribution (`qmmughal/urdu-author-attribution`)
 
 Trained on the 151-author zero-overlap benchmark in `urdu-open-literature`, [`qmmughal/urdu-author-attribution`](https://huggingface.co/qmmughal/urdu-author-attribution) combines **120,000 sublinear TF-IDF features** (`80,000` `char_wb` 2–5 n-grams capturing *radeef*/*qafiya* rhyme patterns and orthography + `40,000` word 1–2 n-grams capturing lexical imagery) with a class-balanced `LinearSVC (C=1.5)` and validation temperature-calibrated softmax (`T = 12.0`).
 
@@ -161,7 +138,9 @@ Trained on the 151-author zero-overlap benchmark in `urdu-open-literature`, [`qm
 | **Validation** | 992 | **89.62%** | **93.95%** | **95.26%** | 0.8348 | 0.8908 |
 | **Test** | 958 | **87.68%** | **93.53%** | **94.89%** | 0.8269 | 0.8742 |
 
-On the v1.1 addition of **Imam Ahmed Raza Khan Barelvi (`احمد رضا خان بریلوی`)**, the model achieves **Precision = 88.89%**, **Recall = 100.00%** (8/8 held-out test poems), and **F1 = 0.9412** — all inside a **23.2 MB** zero-pickle package.
+All of this fits inside a **23.2 MB** zero-pickle package that loads in a fraction of a second on CPU.
+
+> **Engineering Lesson:** Our first attempt used multinomial `LogisticRegression` (`lbfgs`) over 151 classes × 120K+ sparse features, which ran past a 10-minute CPU budget. A class-balanced `LinearSVC` plus a single temperature parameter tuned on validation NLL trained in under 2 minutes and still produces well-calibrated probabilities.
 
 ### 3.2 Urdu Etymology & Loanword Origin Classifier (`qmmughal/urdu-etymology-classifier`)
 
@@ -181,11 +160,11 @@ Urdu's rich vocabulary draws from four major historical strata: **Arabic**, **Pe
 
 ## 4. Engineering Notes: Running Live ML & Urdu Search in a Free Static Space
 
-We wanted anyone to explore all 4 datasets and test both ML models live with zero cold starts and zero GPU/server cost at **[`qmmughal/urdu-open-suite`](https://huggingface.co/spaces/qmmughal/urdu-open-suite)** (`sdk: static`). Two engineering tricks made it shine:
+We wanted anyone to explore the datasets and test both ML models live with zero cold starts and zero GPU/server cost at **[`qmmughal/urdu-open-suite`](https://huggingface.co/spaces/qmmughal/urdu-open-suite)** (`sdk: static`). Two engineering tricks made it work:
 
 ### Trick 1: In-Browser int8 Quantized ML Inference (~2 ms, Zero Backend)
 We exported compact int8-quantized JSON versions of both linear models:
-- **Top-40 Classical Author Attribution (`web_author_model.json`, 740 KB):** **88.20% Top-1 / 96.07% Top-5** on 534 Top-40 test works (including Allama Iqbal, Mirza Ghalib, Mir Taqi Mir, Nazeer Akbarabadi, and Imam Ahmed Raza Khan Barelvi).
+- **Top-40 Classical Author Attribution (`web_author_model.json`, 740 KB):** **88.20% Top-1 / 96.07% Top-5** on 534 Top-40 test works (including Allama Iqbal, Mirza Ghalib, Mir Taqi Mir, and Nazeer Akbarabadi).
 - **4-Stratum Etymology Classifier (`web_etymology_model.json`, 160 KB):** Full parity with the Python model.
 
 A ~70-line vanilla JavaScript module in `index.html` computes exact `scikit-learn`-compatible sublinear L2-normalized TF-IDF vectors, dequantizes int8 dot products, and applies temperature-scaled softmax right inside the visitor's browser in **1–3 milliseconds**.
@@ -201,13 +180,13 @@ const where = columns.map(c => `"${c}" ILIKE '%${safe}%'`).join(" OR ");
 const url = `https://datasets-server.huggingface.co/filter?dataset=${encodeURIComponent(dataset)}&config=${encodeURIComponent(config)}&split=${encodeURIComponent(split)}&where=${encodeURIComponent(where)}&offset=0&length=10`;
 ```
 
-That one change instantly unlocked full UTF-8 Urdu & English search across all 4 datasets in the Space (`635` poems for `محمد اقبال`, `103` for `احمد رضا خان بریلوی`, `122` trilingual *Kanz-ul-Iman* verses for `رحمت`, `1,784` Wikipedia 2026 RAG passages for `پاکستان`).
+That one change instantly unlocked full UTF-8 Urdu & English search in the Space (`635` poems for `محمد اقبال`, `8` lexicon entries for `کتاب`, `1,784` Wikipedia 2026 RAG passages for `پاکستان`).
 
 ---
 
 ## 5. Reproducible 6-Task Baseline Leaderboard (`urdu-nlp-eval`)
 
-All baselines can be reproduced locally in ~35 seconds on CPU via [`urdu-nlp-eval`](https://github.com/qmmughal/urdu-open-nlp/tree/main/urdu-nlp-eval):
+All baselines can be reproduced locally in ~35 seconds on CPU via [`qmmughal/urdu-open-nlp/urdu-nlp-eval`](https://github.com/qmmughal/urdu-open-nlp/tree/main/urdu-nlp-eval):
 
 | Benchmark Task | Dataset & Split | Samples | Baseline Model | Primary Metric | Secondary Metrics |
 | :--- | :--- | ---: | :--- | :--- | :--- |
@@ -229,23 +208,22 @@ python evaluate_all.py
 
 ## 6. Open Challenges & Call for Community Contributions
 
-These baselines are intentionally lightweight and transparent — leaving huge, exciting headroom for the open-source Urdu NLP community to push far higher:
+These baselines are intentionally lightweight and transparent — leaving plenty of headroom for the open-source Urdu NLP community to push far higher:
 
 - **Neural Urdu Aerab Restoration & Homograph Disambiguation:** Beat the `0.2029` CER lower bound on `urdu-open-lexicon/diacritization` (`31,026` pairs with `5,418` ambiguous homographs).
-- **Neural Urdu G2P & Open Urdu TTS:** Fine-tune ByT5 / Transformer G2P on `urdu-open-lexicon/g2p` (`8,602` IPA pairs) to smash the `0.5023` rule-based PER.
+- **Neural Urdu G2P & Open Urdu TTS:** Fine-tune ByT5 / Transformer G2P on `urdu-open-lexicon/g2p` (`8,602` IPA pairs) to beat the `0.5023` rule-based PER.
 - **Dense Urdu Embedding & Reranker Models:** Fine-tune multilingual BGE/E5/GTE encoders on `urdu-wikipedia-2026-rag-sum/retrieval_passages` (`157K` train pairs) and beat our `0.3648` lexical MRR@10.
-- **Classical Urdu Stylometry & Humanities Pretraining:** Train small Urdu foundation models or LoRA adapters using our `48K` Urdu BPE tokenizer + `62M+` clean words of Wikipedia 2026, classical literature, and trilingual *Kanz-ul-Iman*.
+- **Classical Urdu Stylometry & Humanities Pretraining:** Train small Urdu foundation models or LoRA adapters using our `48K` Urdu BPE tokenizer + ~62M clean words of Wikipedia 2026 and classical literature.
 
 ---
 
 ## Links & Source Code
 
-- **Official Hugging Face Collection (all 8 resources):** https://huggingface.co/collections/qmmughal/urdu-open-nlp-suite-6b29fd1ddb19b86952673e0f
+- **Official Hugging Face Collection:** https://huggingface.co/collections/qmmughal/urdu-open-nlp-suite-6b29fd1ddb19b86952673e0f
 - **Live Interactive Space:** https://huggingface.co/spaces/qmmughal/urdu-open-suite
 - **Datasets on Hugging Face:**
   - https://huggingface.co/datasets/qmmughal/urdu-open-lexicon
   - https://huggingface.co/datasets/qmmughal/urdu-open-literature
-  - https://huggingface.co/datasets/qmmughal/ahmed-raza-khan-urdu-corpus
   - https://huggingface.co/datasets/qmmughal/urdu-wikipedia-2026-rag-sum
 - **Models & Tokenizer on Hugging Face:**
   - https://huggingface.co/qmmughal/urdu-bpe-tokenizer
